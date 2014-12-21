@@ -3,7 +3,7 @@
 Для компиляции RHVoice в вашей системе должны быть установлены
 следующие программы:
 
-* [Microsoft Windows SDK 7.1](http://www.microsoft.com/en-us/download/details.aspx?id=8279)
+* Visual Studio 2013, например [Visual Studio Community](http://www.visualstudio.com/products/visual-studio-community-vs)
 * [SCons](http://www.scons.org)
 * [Unicode NSIS](http://www.scratchpaper.com)
 
