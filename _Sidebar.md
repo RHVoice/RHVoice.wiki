@@ -1,6 +1,7 @@
 * English
     * [[Home]]
     * [[Downloads]]
+    * [[Building on GNU/Linux|Building-on-Linux]]
 * Русский
     * [[О проекте|About-(Russian)]]
     * [[Загрузки|Downloads-(Russian)]]
