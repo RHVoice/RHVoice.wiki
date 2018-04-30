@@ -1,5 +1,6 @@
 * English
     * [[Home]]
+    * [[License]]
     * [[Downloads]]
     * [[Building on GNU/Linux|Building-on-Linux]]
 * Русский
