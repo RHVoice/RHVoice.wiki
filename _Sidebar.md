@@ -2,12 +2,14 @@
   * [[Home]]
   * [[License]]
   * Downloads
+    * [[Latest version]]
     * [[VERSION-0.5]]
   * [[Building on GNU/Linux|Building-on-Linux]]
 * Русский
   * [[О проекте|About-(Russian)]]
   * [[Лицензия|License-(Russian)]]
   * Загрузки
+    * [[Последняя версия|Latest-version-(Russian)]]
     * [[Версия 0.5|Version-0.5-(Russian)]]
   * [[Сборка в GNU/Linux|Building-on-Linux-(Russian)]]
   * [[Сборка в Windows|Building-on-Windows-(Russian)]]
