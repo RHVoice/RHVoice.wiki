@@ -1,3 +1,8 @@
+## System requirements
+
+* Windows Vista or later
+* Android 5.0 or later
+
 ## Main package
 
 The package version is 0.7.0.
