@@ -1,16 +1,16 @@
 ## System requirements
 
-* Windows Vista or later
-* Android 5.0 or later
+* Windows XP SP3 or later
+* Android 4.0 or later
 
 ## Main package
 
-The package version is 0.7.0.
+The package version is 0.7.1.
 
-* [NVDA addon](http://dl.bintray.com/olga-yakovleva/RHVoice/RHVoice-0.7.0.nvda-addon)
-* [SAPI5 compatible version](http://dl.bintray.com/olga-yakovleva/RHVoice/RHVoice-v0.7.0-setup.exe)
+* [NVDA addon](http://dl.bintray.com/olga-yakovleva/RHVoice/RHVoice-0.7.1.nvda-addon)
+* [SAPI5 compatible version](http://dl.bintray.com/olga-yakovleva/RHVoice/RHVoice-v0.7.1-setup.exe)
 * [Android app on Google Play](https://play.google.com/apps/testing/com.github.olga_yakovleva.rhvoice.android)
-* [Direct link to the Android app](http://dl.bintray.com/olga-yakovleva/RHVoice/RHVoice-v0.7.0.apk)
+* [Direct link to the Android app](http://dl.bintray.com/olga-yakovleva/RHVoice/RHVoice-v0.7.1.apk)
 
 ## Languages
 
@@ -132,10 +132,10 @@ The package version is 4.0.
 
 #### Language pack
 
-The package version is 1.14.
+The package version is 1.15.
 
-* [NVDA addon](http://dl.bintray.com/olga-yakovleva/RHVoice/RHVoice-language-Kyrgyz-1.14.nvda-addon)
-* [SAPI5 compatible version](http://dl.bintray.com/olga-yakovleva/RHVoice/RHVoice-language-Kyrgyz-v1.14-setup.exe)
+* [NVDA addon](http://dl.bintray.com/olga-yakovleva/RHVoice/RHVoice-language-Kyrgyz-1.15.nvda-addon)
+* [SAPI5 compatible version](http://dl.bintray.com/olga-yakovleva/RHVoice/RHVoice-language-Kyrgyz-v1.15-setup.exe)
 
 #### Voices
 
@@ -157,10 +157,10 @@ The package version is 4.0.
 
 #### Language pack
 
-The package version is 1.8.
+The package version is 1.10.
 
-* [NVDA addon](http://dl.bintray.com/olga-yakovleva/RHVoice/RHVoice-language-Tatar-1.8.nvda-addon)
-* [SAPI5 compatible version](http://dl.bintray.com/olga-yakovleva/RHVoice/RHVoice-language-Tatar-v1.8-setup.exe)
+* [NVDA addon](http://dl.bintray.com/olga-yakovleva/RHVoice/RHVoice-language-Tatar-1.10.nvda-addon)
+* [SAPI5 compatible version](http://dl.bintray.com/olga-yakovleva/RHVoice/RHVoice-language-Tatar-v1.10-setup.exe)
 
 #### Voices
 
@@ -188,4 +188,11 @@ The package version is 4.1.
 
 * [NVDA addon](http://dl.bintray.com/olga-yakovleva/RHVoice/RHVoice-voice-Ukrainian-Anatol-4.1.nvda-addon)
 * [SAPI5 compatible version](http://dl.bintray.com/olga-yakovleva/RHVoice/RHVoice-voice-Ukrainian-Anatol-v4.1-setup.exe)
+
+##### Natalia
+
+The package version is 4.0.
+
+* [NVDA addon](http://dl.bintray.com/olga-yakovleva/RHVoice/RHVoice-voice-Ukrainian-Natalia-4.0.nvda-addon)
+* [SAPI5 compatible version](http://dl.bintray.com/olga-yakovleva/RHVoice/RHVoice-voice-Ukrainian-Natalia-v4.0-setup.exe)
 
