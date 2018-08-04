@@ -1,6 +1,6 @@
 ## System requirements
 
-* Windows XP SP3 or later
+* Windows Vista or later
 * Android 4.0 or later
 
 ## Main package
