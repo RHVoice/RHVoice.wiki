@@ -22,6 +22,7 @@
 
 * [Дополнение для NVDA](https://dl.bintray.com/olga-yakovleva/RHVoice/RHVoice-language-Russian-2.3.nvda-addon)
 * [Версия, совместимая с SAPI5](https://dl.bintray.com/olga-yakovleva/RHVoice/RHVoice-language-Russian-v2.3-setup.exe)
+* [Прямая ссылка на приложение для Android](https://dl.bintray.com/olga-yakovleva/RHVoice/RHVoice-language-Russian-v2.3.apk)
 
 #### Голоса
 
@@ -31,6 +32,7 @@
 
 * [Дополнение для NVDA](https://dl.bintray.com/olga-yakovleva/RHVoice/RHVoice-voice-Russian-Aleksandr-4.1.nvda-addon)
 * [Версия, совместимая с SAPI5](https://dl.bintray.com/olga-yakovleva/RHVoice/RHVoice-voice-Russian-Aleksandr-v4.1-setup.exe)
+* [Прямая ссылка на приложение для Android](https://dl.bintray.com/olga-yakovleva/RHVoice/RHVoice-voice-Russian-Aleksandr-v4.1.apk)
 
 ##### Anna
 
@@ -38,6 +40,7 @@
 
 * [Дополнение для NVDA](https://dl.bintray.com/olga-yakovleva/RHVoice/RHVoice-voice-Russian-Anna-4.0.nvda-addon)
 * [Версия, совместимая с SAPI5](https://dl.bintray.com/olga-yakovleva/RHVoice/RHVoice-voice-Russian-Anna-v4.0-setup.exe)
+* [Прямая ссылка на приложение для Android](https://dl.bintray.com/olga-yakovleva/RHVoice/RHVoice-voice-Russian-Anna-v4.0.apk)
 
 ##### Elena
 
@@ -45,6 +48,7 @@
 
 * [Дополнение для NVDA](https://dl.bintray.com/olga-yakovleva/RHVoice/RHVoice-voice-Russian-Elena-4.1.nvda-addon)
 * [Версия, совместимая с SAPI5](https://dl.bintray.com/olga-yakovleva/RHVoice/RHVoice-voice-Russian-Elena-v4.1-setup.exe)
+* [Прямая ссылка на приложение для Android](https://dl.bintray.com/olga-yakovleva/RHVoice/RHVoice-voice-Russian-Elena-v4.1.apk)
 
 ##### Irina
 
@@ -52,6 +56,7 @@
 
 * [Дополнение для NVDA](https://dl.bintray.com/olga-yakovleva/RHVoice/RHVoice-voice-Russian-Irina-4.0.nvda-addon)
 * [Версия, совместимая с SAPI5](https://dl.bintray.com/olga-yakovleva/RHVoice/RHVoice-voice-Russian-Irina-v4.0-setup.exe)
+* [Прямая ссылка на приложение для Android](https://dl.bintray.com/olga-yakovleva/RHVoice/RHVoice-voice-Russian-Irina-v4.0.apk)
 
 ### Английский
 
@@ -61,6 +66,7 @@
 
 * [Дополнение для NVDA](https://dl.bintray.com/olga-yakovleva/RHVoice/RHVoice-language-English-2.4.nvda-addon)
 * [Версия, совместимая с SAPI5](https://dl.bintray.com/olga-yakovleva/RHVoice/RHVoice-language-English-v2.4-setup.exe)
+* [Прямая ссылка на приложение для Android](https://dl.bintray.com/olga-yakovleva/RHVoice/RHVoice-language-English-v2.4.apk)
 
 #### Голоса
 
@@ -70,6 +76,7 @@
 
 * [Дополнение для NVDA](https://dl.bintray.com/olga-yakovleva/RHVoice/RHVoice-voice-English-Alan-4.0.nvda-addon)
 * [Версия, совместимая с SAPI5](https://dl.bintray.com/olga-yakovleva/RHVoice/RHVoice-voice-English-Alan-v4.0-setup.exe)
+* [Прямая ссылка на приложение для Android](https://dl.bintray.com/olga-yakovleva/RHVoice/RHVoice-voice-English-Alan-v4.0.apk)
 
 ##### Bdl
 
@@ -77,6 +84,7 @@
 
 * [Дополнение для NVDA](https://dl.bintray.com/olga-yakovleva/RHVoice/RHVoice-voice-English-Bdl-4.0.nvda-addon)
 * [Версия, совместимая с SAPI5](https://dl.bintray.com/olga-yakovleva/RHVoice/RHVoice-voice-English-Bdl-v4.0-setup.exe)
+* [Прямая ссылка на приложение для Android](https://dl.bintray.com/olga-yakovleva/RHVoice/RHVoice-voice-English-Bdl-v4.0.apk)
 
 ##### Clb
 
@@ -84,6 +92,7 @@
 
 * [Дополнение для NVDA](https://dl.bintray.com/olga-yakovleva/RHVoice/RHVoice-voice-English-Clb-4.0.nvda-addon)
 * [Версия, совместимая с SAPI5](https://dl.bintray.com/olga-yakovleva/RHVoice/RHVoice-voice-English-Clb-v4.0-setup.exe)
+* [Прямая ссылка на приложение для Android](https://dl.bintray.com/olga-yakovleva/RHVoice/RHVoice-voice-English-Clb-v4.0.apk)
 
 ##### Slt
 
@@ -91,6 +100,7 @@
 
 * [Дополнение для NVDA](https://dl.bintray.com/olga-yakovleva/RHVoice/RHVoice-voice-English-Slt-4.0.nvda-addon)
 * [Версия, совместимая с SAPI5](https://dl.bintray.com/olga-yakovleva/RHVoice/RHVoice-voice-English-Slt-v4.0-setup.exe)
+* [Прямая ссылка на приложение для Android](https://dl.bintray.com/olga-yakovleva/RHVoice/RHVoice-voice-English-Slt-v4.0.apk)
 
 ### Эсперанто
 
@@ -100,6 +110,7 @@
 
 * [Дополнение для NVDA](https://dl.bintray.com/olga-yakovleva/RHVoice/RHVoice-language-Esperanto-1.2.nvda-addon)
 * [Версия, совместимая с SAPI5](https://dl.bintray.com/olga-yakovleva/RHVoice/RHVoice-language-Esperanto-v1.2-setup.exe)
+* [Прямая ссылка на приложение для Android](https://dl.bintray.com/olga-yakovleva/RHVoice/RHVoice-language-Esperanto-v1.2.apk)
 
 #### Голоса
 
@@ -109,6 +120,7 @@
 
 * [Дополнение для NVDA](https://dl.bintray.com/olga-yakovleva/RHVoice/RHVoice-voice-Esperanto-Spomenka-4.0.nvda-addon)
 * [Версия, совместимая с SAPI5](https://dl.bintray.com/olga-yakovleva/RHVoice/RHVoice-voice-Esperanto-Spomenka-v4.0-setup.exe)
+* [Прямая ссылка на приложение для Android](https://dl.bintray.com/olga-yakovleva/RHVoice/RHVoice-voice-Esperanto-Spomenka-v4.0.apk)
 
 ### Грузинский
 
@@ -118,6 +130,7 @@
 
 * [Дополнение для NVDA](https://dl.bintray.com/olga-yakovleva/RHVoice/RHVoice-language-Georgian-1.8.nvda-addon)
 * [Версия, совместимая с SAPI5](https://dl.bintray.com/olga-yakovleva/RHVoice/RHVoice-language-Georgian-v1.8-setup.exe)
+* [Прямая ссылка на приложение для Android](https://dl.bintray.com/olga-yakovleva/RHVoice/RHVoice-language-Georgian-v1.8.apk)
 
 #### Голоса
 
@@ -136,6 +149,7 @@
 
 * [Дополнение для NVDA](https://dl.bintray.com/olga-yakovleva/RHVoice/RHVoice-language-Kyrgyz-1.15.nvda-addon)
 * [Версия, совместимая с SAPI5](https://dl.bintray.com/olga-yakovleva/RHVoice/RHVoice-language-Kyrgyz-v1.15-setup.exe)
+* [Прямая ссылка на приложение для Android](https://dl.bintray.com/olga-yakovleva/RHVoice/RHVoice-language-Kyrgyz-v1.15.apk)
 
 #### Голоса
 
@@ -145,6 +159,7 @@
 
 * [Дополнение для NVDA](https://dl.bintray.com/olga-yakovleva/RHVoice/RHVoice-voice-Kyrgyz-Azamat-4.0.nvda-addon)
 * [Версия, совместимая с SAPI5](https://dl.bintray.com/olga-yakovleva/RHVoice/RHVoice-voice-Kyrgyz-Azamat-v4.0-setup.exe)
+* [Прямая ссылка на приложение для Android](https://dl.bintray.com/olga-yakovleva/RHVoice/RHVoice-voice-Kyrgyz-Azamat-v4.0.apk)
 
 ##### Nazgul
 
@@ -152,6 +167,7 @@
 
 * [Дополнение для NVDA](https://dl.bintray.com/olga-yakovleva/RHVoice/RHVoice-voice-Kyrgyz-Nazgul-4.0.nvda-addon)
 * [Версия, совместимая с SAPI5](https://dl.bintray.com/olga-yakovleva/RHVoice/RHVoice-voice-Kyrgyz-Nazgul-v4.0-setup.exe)
+* [Прямая ссылка на приложение для Android](https://dl.bintray.com/olga-yakovleva/RHVoice/RHVoice-voice-Kyrgyz-Nazgul-v4.0.apk)
 
 ### Татарский
 
@@ -161,6 +177,7 @@
 
 * [Дополнение для NVDA](https://dl.bintray.com/olga-yakovleva/RHVoice/RHVoice-language-Tatar-1.10.nvda-addon)
 * [Версия, совместимая с SAPI5](https://dl.bintray.com/olga-yakovleva/RHVoice/RHVoice-language-Tatar-v1.10-setup.exe)
+* [Прямая ссылка на приложение для Android](https://dl.bintray.com/olga-yakovleva/RHVoice/RHVoice-language-Tatar-v1.10.apk)
 
 #### Голоса
 
@@ -179,6 +196,7 @@
 
 * [Дополнение для NVDA](https://dl.bintray.com/olga-yakovleva/RHVoice/RHVoice-language-Ukrainian-1.3.nvda-addon)
 * [Версия, совместимая с SAPI5](https://dl.bintray.com/olga-yakovleva/RHVoice/RHVoice-language-Ukrainian-v1.3-setup.exe)
+* [Прямая ссылка на приложение для Android](https://dl.bintray.com/olga-yakovleva/RHVoice/RHVoice-language-Ukrainian-v1.3.apk)
 
 #### Голоса
 
@@ -188,6 +206,7 @@
 
 * [Дополнение для NVDA](https://dl.bintray.com/olga-yakovleva/RHVoice/RHVoice-voice-Ukrainian-Anatol-4.1.nvda-addon)
 * [Версия, совместимая с SAPI5](https://dl.bintray.com/olga-yakovleva/RHVoice/RHVoice-voice-Ukrainian-Anatol-v4.1-setup.exe)
+* [Прямая ссылка на приложение для Android](https://dl.bintray.com/olga-yakovleva/RHVoice/RHVoice-voice-Ukrainian-Anatol-v4.1.apk)
 
 ##### Natalia
 
@@ -195,4 +214,5 @@
 
 * [Дополнение для NVDA](https://dl.bintray.com/olga-yakovleva/RHVoice/RHVoice-voice-Ukrainian-Natalia-4.0.nvda-addon)
 * [Версия, совместимая с SAPI5](https://dl.bintray.com/olga-yakovleva/RHVoice/RHVoice-voice-Ukrainian-Natalia-v4.0-setup.exe)
+* [Прямая ссылка на приложение для Android](https://dl.bintray.com/olga-yakovleva/RHVoice/RHVoice-voice-Ukrainian-Natalia-v4.0.apk)
 
