@@ -7,10 +7,10 @@
 
 The package version is 0.7.1.
 
-* [NVDA addon](http://dl.bintray.com/olga-yakovleva/RHVoice/RHVoice-0.7.1.nvda-addon)
-* [SAPI5 compatible version](http://dl.bintray.com/olga-yakovleva/RHVoice/RHVoice-v0.7.1-setup.exe)
+* [NVDA addon](https://dl.bintray.com/olga-yakovleva/RHVoice/RHVoice-0.7.1.nvda-addon)
+* [SAPI5 compatible version](https://dl.bintray.com/olga-yakovleva/RHVoice/RHVoice-v0.7.1-setup.exe)
 * [Android app on Google Play](https://play.google.com/apps/testing/com.github.olga_yakovleva.rhvoice.android)
-* [Direct link to the Android app](http://dl.bintray.com/olga-yakovleva/RHVoice/RHVoice-v0.7.1.apk)
+* [Direct link to the Android app](https://dl.bintray.com/olga-yakovleva/RHVoice/RHVoice-v0.7.1.apk)
 
 ## Languages
 
@@ -20,8 +20,8 @@ The package version is 0.7.1.
 
 The package version is 2.3.
 
-* [NVDA addon](http://dl.bintray.com/olga-yakovleva/RHVoice/RHVoice-language-Russian-2.3.nvda-addon)
-* [SAPI5 compatible version](http://dl.bintray.com/olga-yakovleva/RHVoice/RHVoice-language-Russian-v2.3-setup.exe)
+* [NVDA addon](https://dl.bintray.com/olga-yakovleva/RHVoice/RHVoice-language-Russian-2.3.nvda-addon)
+* [SAPI5 compatible version](https://dl.bintray.com/olga-yakovleva/RHVoice/RHVoice-language-Russian-v2.3-setup.exe)
 
 #### Voices
 
@@ -29,29 +29,29 @@ The package version is 2.3.
 
 The package version is 4.1.
 
-* [NVDA addon](http://dl.bintray.com/olga-yakovleva/RHVoice/RHVoice-voice-Russian-Aleksandr-4.1.nvda-addon)
-* [SAPI5 compatible version](http://dl.bintray.com/olga-yakovleva/RHVoice/RHVoice-voice-Russian-Aleksandr-v4.1-setup.exe)
+* [NVDA addon](https://dl.bintray.com/olga-yakovleva/RHVoice/RHVoice-voice-Russian-Aleksandr-4.1.nvda-addon)
+* [SAPI5 compatible version](https://dl.bintray.com/olga-yakovleva/RHVoice/RHVoice-voice-Russian-Aleksandr-v4.1-setup.exe)
 
 ##### Anna
 
 The package version is 4.0.
 
-* [NVDA addon](http://dl.bintray.com/olga-yakovleva/RHVoice/RHVoice-voice-Russian-Anna-4.0.nvda-addon)
-* [SAPI5 compatible version](http://dl.bintray.com/olga-yakovleva/RHVoice/RHVoice-voice-Russian-Anna-v4.0-setup.exe)
+* [NVDA addon](https://dl.bintray.com/olga-yakovleva/RHVoice/RHVoice-voice-Russian-Anna-4.0.nvda-addon)
+* [SAPI5 compatible version](https://dl.bintray.com/olga-yakovleva/RHVoice/RHVoice-voice-Russian-Anna-v4.0-setup.exe)
 
 ##### Elena
 
 The package version is 4.1.
 
-* [NVDA addon](http://dl.bintray.com/olga-yakovleva/RHVoice/RHVoice-voice-Russian-Elena-4.1.nvda-addon)
-* [SAPI5 compatible version](http://dl.bintray.com/olga-yakovleva/RHVoice/RHVoice-voice-Russian-Elena-v4.1-setup.exe)
+* [NVDA addon](https://dl.bintray.com/olga-yakovleva/RHVoice/RHVoice-voice-Russian-Elena-4.1.nvda-addon)
+* [SAPI5 compatible version](https://dl.bintray.com/olga-yakovleva/RHVoice/RHVoice-voice-Russian-Elena-v4.1-setup.exe)
 
 ##### Irina
 
 The package version is 4.0.
 
-* [NVDA addon](http://dl.bintray.com/olga-yakovleva/RHVoice/RHVoice-voice-Russian-Irina-4.0.nvda-addon)
-* [SAPI5 compatible version](http://dl.bintray.com/olga-yakovleva/RHVoice/RHVoice-voice-Russian-Irina-v4.0-setup.exe)
+* [NVDA addon](https://dl.bintray.com/olga-yakovleva/RHVoice/RHVoice-voice-Russian-Irina-4.0.nvda-addon)
+* [SAPI5 compatible version](https://dl.bintray.com/olga-yakovleva/RHVoice/RHVoice-voice-Russian-Irina-v4.0-setup.exe)
 
 ### English
 
@@ -59,8 +59,8 @@ The package version is 4.0.
 
 The package version is 2.4.
 
-* [NVDA addon](http://dl.bintray.com/olga-yakovleva/RHVoice/RHVoice-language-English-2.4.nvda-addon)
-* [SAPI5 compatible version](http://dl.bintray.com/olga-yakovleva/RHVoice/RHVoice-language-English-v2.4-setup.exe)
+* [NVDA addon](https://dl.bintray.com/olga-yakovleva/RHVoice/RHVoice-language-English-2.4.nvda-addon)
+* [SAPI5 compatible version](https://dl.bintray.com/olga-yakovleva/RHVoice/RHVoice-language-English-v2.4-setup.exe)
 
 #### Voices
 
@@ -68,29 +68,29 @@ The package version is 2.4.
 
 The package version is 4.0.
 
-* [NVDA addon](http://dl.bintray.com/olga-yakovleva/RHVoice/RHVoice-voice-English-Alan-4.0.nvda-addon)
-* [SAPI5 compatible version](http://dl.bintray.com/olga-yakovleva/RHVoice/RHVoice-voice-English-Alan-v4.0-setup.exe)
+* [NVDA addon](https://dl.bintray.com/olga-yakovleva/RHVoice/RHVoice-voice-English-Alan-4.0.nvda-addon)
+* [SAPI5 compatible version](https://dl.bintray.com/olga-yakovleva/RHVoice/RHVoice-voice-English-Alan-v4.0-setup.exe)
 
 ##### Bdl
 
 The package version is 4.0.
 
-* [NVDA addon](http://dl.bintray.com/olga-yakovleva/RHVoice/RHVoice-voice-English-Bdl-4.0.nvda-addon)
-* [SAPI5 compatible version](http://dl.bintray.com/olga-yakovleva/RHVoice/RHVoice-voice-English-Bdl-v4.0-setup.exe)
+* [NVDA addon](https://dl.bintray.com/olga-yakovleva/RHVoice/RHVoice-voice-English-Bdl-4.0.nvda-addon)
+* [SAPI5 compatible version](https://dl.bintray.com/olga-yakovleva/RHVoice/RHVoice-voice-English-Bdl-v4.0-setup.exe)
 
 ##### Clb
 
 The package version is 4.0.
 
-* [NVDA addon](http://dl.bintray.com/olga-yakovleva/RHVoice/RHVoice-voice-English-Clb-4.0.nvda-addon)
-* [SAPI5 compatible version](http://dl.bintray.com/olga-yakovleva/RHVoice/RHVoice-voice-English-Clb-v4.0-setup.exe)
+* [NVDA addon](https://dl.bintray.com/olga-yakovleva/RHVoice/RHVoice-voice-English-Clb-4.0.nvda-addon)
+* [SAPI5 compatible version](https://dl.bintray.com/olga-yakovleva/RHVoice/RHVoice-voice-English-Clb-v4.0-setup.exe)
 
 ##### Slt
 
 The package version is 4.0.
 
-* [NVDA addon](http://dl.bintray.com/olga-yakovleva/RHVoice/RHVoice-voice-English-Slt-4.0.nvda-addon)
-* [SAPI5 compatible version](http://dl.bintray.com/olga-yakovleva/RHVoice/RHVoice-voice-English-Slt-v4.0-setup.exe)
+* [NVDA addon](https://dl.bintray.com/olga-yakovleva/RHVoice/RHVoice-voice-English-Slt-4.0.nvda-addon)
+* [SAPI5 compatible version](https://dl.bintray.com/olga-yakovleva/RHVoice/RHVoice-voice-English-Slt-v4.0-setup.exe)
 
 ### Esperanto
 
@@ -98,8 +98,8 @@ The package version is 4.0.
 
 The package version is 1.2.
 
-* [NVDA addon](http://dl.bintray.com/olga-yakovleva/RHVoice/RHVoice-language-Esperanto-1.2.nvda-addon)
-* [SAPI5 compatible version](http://dl.bintray.com/olga-yakovleva/RHVoice/RHVoice-language-Esperanto-v1.2-setup.exe)
+* [NVDA addon](https://dl.bintray.com/olga-yakovleva/RHVoice/RHVoice-language-Esperanto-1.2.nvda-addon)
+* [SAPI5 compatible version](https://dl.bintray.com/olga-yakovleva/RHVoice/RHVoice-language-Esperanto-v1.2-setup.exe)
 
 #### Voices
 
@@ -107,8 +107,8 @@ The package version is 1.2.
 
 The package version is 4.0.
 
-* [NVDA addon](http://dl.bintray.com/olga-yakovleva/RHVoice/RHVoice-voice-Esperanto-Spomenka-4.0.nvda-addon)
-* [SAPI5 compatible version](http://dl.bintray.com/olga-yakovleva/RHVoice/RHVoice-voice-Esperanto-Spomenka-v4.0-setup.exe)
+* [NVDA addon](https://dl.bintray.com/olga-yakovleva/RHVoice/RHVoice-voice-Esperanto-Spomenka-4.0.nvda-addon)
+* [SAPI5 compatible version](https://dl.bintray.com/olga-yakovleva/RHVoice/RHVoice-voice-Esperanto-Spomenka-v4.0-setup.exe)
 
 ### Georgian
 
@@ -116,8 +116,8 @@ The package version is 4.0.
 
 The package version is 1.8.
 
-* [NVDA addon](http://dl.bintray.com/olga-yakovleva/RHVoice/RHVoice-language-Georgian-1.8.nvda-addon)
-* [SAPI5 compatible version](http://dl.bintray.com/olga-yakovleva/RHVoice/RHVoice-language-Georgian-v1.8-setup.exe)
+* [NVDA addon](https://dl.bintray.com/olga-yakovleva/RHVoice/RHVoice-language-Georgian-1.8.nvda-addon)
+* [SAPI5 compatible version](https://dl.bintray.com/olga-yakovleva/RHVoice/RHVoice-language-Georgian-v1.8-setup.exe)
 
 #### Voices
 
@@ -134,8 +134,8 @@ The package version is 4.0.
 
 The package version is 1.15.
 
-* [NVDA addon](http://dl.bintray.com/olga-yakovleva/RHVoice/RHVoice-language-Kyrgyz-1.15.nvda-addon)
-* [SAPI5 compatible version](http://dl.bintray.com/olga-yakovleva/RHVoice/RHVoice-language-Kyrgyz-v1.15-setup.exe)
+* [NVDA addon](https://dl.bintray.com/olga-yakovleva/RHVoice/RHVoice-language-Kyrgyz-1.15.nvda-addon)
+* [SAPI5 compatible version](https://dl.bintray.com/olga-yakovleva/RHVoice/RHVoice-language-Kyrgyz-v1.15-setup.exe)
 
 #### Voices
 
@@ -143,15 +143,15 @@ The package version is 1.15.
 
 The package version is 4.0.
 
-* [NVDA addon](http://dl.bintray.com/olga-yakovleva/RHVoice/RHVoice-voice-Kyrgyz-Azamat-4.0.nvda-addon)
-* [SAPI5 compatible version](http://dl.bintray.com/olga-yakovleva/RHVoice/RHVoice-voice-Kyrgyz-Azamat-v4.0-setup.exe)
+* [NVDA addon](https://dl.bintray.com/olga-yakovleva/RHVoice/RHVoice-voice-Kyrgyz-Azamat-4.0.nvda-addon)
+* [SAPI5 compatible version](https://dl.bintray.com/olga-yakovleva/RHVoice/RHVoice-voice-Kyrgyz-Azamat-v4.0-setup.exe)
 
 ##### Nazgul
 
 The package version is 4.0.
 
-* [NVDA addon](http://dl.bintray.com/olga-yakovleva/RHVoice/RHVoice-voice-Kyrgyz-Nazgul-4.0.nvda-addon)
-* [SAPI5 compatible version](http://dl.bintray.com/olga-yakovleva/RHVoice/RHVoice-voice-Kyrgyz-Nazgul-v4.0-setup.exe)
+* [NVDA addon](https://dl.bintray.com/olga-yakovleva/RHVoice/RHVoice-voice-Kyrgyz-Nazgul-4.0.nvda-addon)
+* [SAPI5 compatible version](https://dl.bintray.com/olga-yakovleva/RHVoice/RHVoice-voice-Kyrgyz-Nazgul-v4.0-setup.exe)
 
 ### Tatar
 
@@ -159,8 +159,8 @@ The package version is 4.0.
 
 The package version is 1.10.
 
-* [NVDA addon](http://dl.bintray.com/olga-yakovleva/RHVoice/RHVoice-language-Tatar-1.10.nvda-addon)
-* [SAPI5 compatible version](http://dl.bintray.com/olga-yakovleva/RHVoice/RHVoice-language-Tatar-v1.10-setup.exe)
+* [NVDA addon](https://dl.bintray.com/olga-yakovleva/RHVoice/RHVoice-language-Tatar-1.10.nvda-addon)
+* [SAPI5 compatible version](https://dl.bintray.com/olga-yakovleva/RHVoice/RHVoice-language-Tatar-v1.10-setup.exe)
 
 #### Voices
 
@@ -177,8 +177,8 @@ The package version is 4.0.
 
 The package version is 1.3.
 
-* [NVDA addon](http://dl.bintray.com/olga-yakovleva/RHVoice/RHVoice-language-Ukrainian-1.3.nvda-addon)
-* [SAPI5 compatible version](http://dl.bintray.com/olga-yakovleva/RHVoice/RHVoice-language-Ukrainian-v1.3-setup.exe)
+* [NVDA addon](https://dl.bintray.com/olga-yakovleva/RHVoice/RHVoice-language-Ukrainian-1.3.nvda-addon)
+* [SAPI5 compatible version](https://dl.bintray.com/olga-yakovleva/RHVoice/RHVoice-language-Ukrainian-v1.3-setup.exe)
 
 #### Voices
 
@@ -186,13 +186,13 @@ The package version is 1.3.
 
 The package version is 4.1.
 
-* [NVDA addon](http://dl.bintray.com/olga-yakovleva/RHVoice/RHVoice-voice-Ukrainian-Anatol-4.1.nvda-addon)
-* [SAPI5 compatible version](http://dl.bintray.com/olga-yakovleva/RHVoice/RHVoice-voice-Ukrainian-Anatol-v4.1-setup.exe)
+* [NVDA addon](https://dl.bintray.com/olga-yakovleva/RHVoice/RHVoice-voice-Ukrainian-Anatol-4.1.nvda-addon)
+* [SAPI5 compatible version](https://dl.bintray.com/olga-yakovleva/RHVoice/RHVoice-voice-Ukrainian-Anatol-v4.1-setup.exe)
 
 ##### Natalia
 
 The package version is 4.0.
 
-* [NVDA addon](http://dl.bintray.com/olga-yakovleva/RHVoice/RHVoice-voice-Ukrainian-Natalia-4.0.nvda-addon)
-* [SAPI5 compatible version](http://dl.bintray.com/olga-yakovleva/RHVoice/RHVoice-voice-Ukrainian-Natalia-v4.0-setup.exe)
+* [NVDA addon](https://dl.bintray.com/olga-yakovleva/RHVoice/RHVoice-voice-Ukrainian-Natalia-4.0.nvda-addon)
+* [SAPI5 compatible version](https://dl.bintray.com/olga-yakovleva/RHVoice/RHVoice-voice-Ukrainian-Natalia-v4.0-setup.exe)
 
