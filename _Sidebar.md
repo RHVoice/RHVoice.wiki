@@ -5,6 +5,7 @@
     * [[Latest version]]
     * [[VERSION-0.5]]
   * [[Building on GNU/Linux|Building-on-Linux]]
+  * [[Configuration file|Configuration-file]]
 * Русский
   * [[О проекте|About-(Russian)]]
   * [[Лицензия|License-(Russian)]]
