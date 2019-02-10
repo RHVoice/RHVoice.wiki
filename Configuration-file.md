@@ -101,6 +101,7 @@ Examples:
 #### Using the Sonic library
 
 RHVoice can use [the Sonic library](https://github.com/waywardgeek/sonic) for changing speech rate. The `min_sonic_rate` setting specifies the minimum rate value starting from which Sonic will be used instead of the built-in algorithm. By default the built-in algorithm is always used on Android, and on other platforms Sonic is used to speed up speech, that is the synthesizer behaves as if the user wrote in the configuration file:
+
     min_sonic_rate=1
 
 ### Language switching and voice profiles
@@ -137,7 +138,8 @@ Value|Sampling rate (kHz)|Optimized response time
 `standard`|24|yes
 `min`|16|yes
 
-The standard quality is used by default, that is
+The standard quality is used by default, that is the synthesizer behaves as if the user wrote in the configuration file:
+
     quality=standard
 
 ### Punctuation
