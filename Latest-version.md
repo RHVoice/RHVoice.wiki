@@ -35,7 +35,7 @@
 
 ### Georgian
 
-* [Natia](https://www.dropbox.com/s/i049rvjfjggypxk/RHVoice-voice-Georgian-Natia-4.0.1.nvda-addon?dl=1), version 4.0.1
+* [Natia](http://blindaid.ge/files/nvda/RHVoice-voice-Georgian-Natia-4.0.1.nvda-addon), version 4.0.1
 
 ### Kyrgyz
 
@@ -83,7 +83,7 @@
 
 ### Georgian
 
-* [Natia](https://www.dropbox.com/s/fswyeeyv0fj832j/RHVoice-voice-Georgian-Natia-v4.0.5-setup.exe?dl=1), version 4.0.5
+* [Natia](http://blindaid.ge/files/sapi/RHVoice-voice-Georgian-Natia-v4.0.5-setup.exe), version 4.0.5
 
 ### Kyrgyz
 
