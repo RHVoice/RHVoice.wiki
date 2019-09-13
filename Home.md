@@ -17,9 +17,10 @@ the speakers who recorded the source material.
 
 ### Supported languages
 Initially, RHVoice could speak only Russian. Now it also supports
-English, Esperanto, Georgian, Ukrainian, Kyrgyz and Tatar. In theory,
-it is possible to implement support for other languages, if all the
-necessary resources can be found or created.
+American English, Brazilian Portuguese, Esperanto, Georgian, Ukrainian,
+Kyrgyz and Tatar. In theory, it is possible to implement support for
+other languages, if all the necessary resources can be found or
+created.
 
 ### Supported platforms
 
