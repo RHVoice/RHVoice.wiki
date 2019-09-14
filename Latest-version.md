@@ -129,6 +129,14 @@ In most cases you should use the main app itself to install the voices. But if t
 * [Clb](https://dl.bintray.com/olga-yakovleva/RHVoice/RHVoice-voice-English-Clb-v4.0.apk), version 4.0
 * [Slt](https://dl.bintray.com/olga-yakovleva/RHVoice/RHVoice-voice-English-Slt-v4.0.apk), version 4.0
 
+### Brazilian Portuguese
+
+[Language data package](https://dl.bintray.com/olga-yakovleva/Android/RHVoice-VOISS-Brazilian-Portuguese-language-v1.10.apk), version 1.10
+
+#### Voices
+
+* [Letícia-VOISS](https://public.f123.org/download/RHVoice/apk/RHVoice-Brazilian-Portuguese-voice-Leticia-VOISS-v4.4.apk), version 4.4
+
 ### Esperanto
 
 [Language data package](https://dl.bintray.com/olga-yakovleva/RHVoice/RHVoice-language-Esperanto-v1.2.apk), version 1.2

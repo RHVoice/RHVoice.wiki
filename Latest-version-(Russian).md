@@ -129,6 +129,14 @@
 * [Clb](https://dl.bintray.com/olga-yakovleva/RHVoice/RHVoice-voice-English-Clb-v4.0.apk), версия 4.0
 * [Slt](https://dl.bintray.com/olga-yakovleva/RHVoice/RHVoice-voice-English-Slt-v4.0.apk), версия 4.0
 
+### Бразильский португальский
+
+[Языковой пакет](https://dl.bintray.com/olga-yakovleva/Android/RHVoice-VOISS-Brazilian-Portuguese-language-v1.10.apk), версия 1.10
+
+#### Голоса
+
+* [Letícia-VOISS](https://public.f123.org/download/RHVoice/apk/RHVoice-Brazilian-Portuguese-voice-Leticia-VOISS-v4.4.apk), версия 4.4
+
 ### Эсперанто
 
 [Языковой пакет](https://dl.bintray.com/olga-yakovleva/RHVoice/RHVoice-language-Esperanto-v1.2.apk), версия 1.2
