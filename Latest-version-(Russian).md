@@ -21,7 +21,7 @@
 #### Голоса
 
 * [Alan](https://dl.bintray.com/olga-yakovleva/NVDA/RHVoice-voice-English-Alan-4.0.1.nvda-addon), версия 4.0.1
-* [Bdl](https://dl.bintray.com/olga-yakovleva/NVDA/RHVoice-voice-English-Bdl-4.0.1.nvda-addon), версия 4.0.1
+* [Bdl](https://dl.bintray.com/olga-yakovleva/NVDA/RHVoice-voice-English-Bdl-4.1.2.nvda-addon), версия 4.1.2
 * [Clb](https://dl.bintray.com/olga-yakovleva/NVDA/RHVoice-voice-English-Clb-4.0.1.nvda-addon), версия 4.0.1
 * [Slt](https://dl.bintray.com/olga-yakovleva/NVDA/RHVoice-voice-English-Slt-4.0.1.nvda-addon), версия 4.0.1
 
@@ -48,8 +48,8 @@
 
 ### Украинский
 
-* [Anatol](https://dl.bintray.com/olga-yakovleva/NVDA/RHVoice-voice-Ukrainian-Anatol-4.1.1.nvda-addon), версия 4.1.1
-* [Natalia](https://dl.bintray.com/olga-yakovleva/NVDA/RHVoice-voice-Ukrainian-Natalia-4.0.1.nvda-addon), версия 4.0.1
+* [Anatol](https://dl.bintray.com/olga-yakovleva/NVDA/RHVoice-voice-Ukrainian-Anatol-4.1.2.nvda-addon), версия 4.1.2
+* [Natalia](https://dl.bintray.com/olga-yakovleva/NVDA/RHVoice-voice-Ukrainian-Natalia-4.0.2.nvda-addon), версия 4.0.2
 
 ## SAPI 5
 
@@ -69,7 +69,7 @@
 #### Голоса
 
 * [Alan](https://dl.bintray.com/olga-yakovleva/Exe/RHVoice-voice-English-Alan-v4.0.5-setup.exe), версия 4.0.5
-* [Bdl](https://dl.bintray.com/olga-yakovleva/Exe/RHVoice-voice-English-Bdl-v4.0.5-setup.exe), версия 4.0.5
+* [Bdl](https://dl.bintray.com/olga-yakovleva/Exe/RHVoice-voice-English-Bdl-v4.1.6-setup.exe), версия 4.1.6
 * [Clb](https://dl.bintray.com/olga-yakovleva/Exe/RHVoice-voice-English-Clb-v4.0.5-setup.exe), версия 4.0.5
 * [Slt](https://dl.bintray.com/olga-yakovleva/Exe/RHVoice-voice-English-Slt-v4.0.5-setup.exe), версия 4.0.5
 
@@ -96,13 +96,13 @@
 
 ### Украинский
 
-* [Anatol](https://dl.bintray.com/olga-yakovleva/Exe/RHVoice-voice-Ukrainian-Anatol-v4.1.5-setup.exe), версия 4.1.5
-* [Natalia](https://dl.bintray.com/olga-yakovleva/Exe/RHVoice-voice-Ukrainian-Natalia-v4.0.5-setup.exe), версия 4.0.5
+* [Anatol](https://dl.bintray.com/olga-yakovleva/Exe/RHVoice-voice-Ukrainian-Anatol-v4.1.6-setup.exe), версия 4.1.6
+* [Natalia](https://dl.bintray.com/olga-yakovleva/Exe/RHVoice-voice-Ukrainian-Natalia-v4.0.6-setup.exe), версия 4.0.6
 
 ## Android
 
 * [Приложение для Android на Google Play](https://play.google.com/store/apps/details?id=com.github.olga_yakovleva.rhvoice.android)
-* [Прямая ссылка на приложение для Android](https://dl.bintray.com/olga-yakovleva/Android/RHVoice-v1.0.0.apk), версия 1.0.0
+* [Прямая ссылка на приложение для Android](https://dl.bintray.com/olga-yakovleva/Android/RHVoice-v1.0.1.apk), версия 1.0.1
 
 
 В большинстве случаев лучше устанавливать голоса непосредственно из основного приложения. Но если это по какой-то причине невозможно, вы можете установить языковые и голосовые данные, используя следующие пакеты:
@@ -125,7 +125,7 @@
 #### Голоса
 
 * [Alan](https://dl.bintray.com/olga-yakovleva/RHVoice/RHVoice-voice-English-Alan-v4.0.apk), версия 4.0
-* [Bdl](https://dl.bintray.com/olga-yakovleva/RHVoice/RHVoice-voice-English-Bdl-v4.0.apk), версия 4.0
+* [Bdl](https://dl.bintray.com/olga-yakovleva/Android/RHVoice-voice-English-Bdl-v4.1.apk), версия 4.1
 * [Clb](https://dl.bintray.com/olga-yakovleva/RHVoice/RHVoice-voice-English-Clb-v4.0.apk), версия 4.0
 * [Slt](https://dl.bintray.com/olga-yakovleva/RHVoice/RHVoice-voice-English-Slt-v4.0.apk), версия 4.0
 
@@ -156,7 +156,7 @@
 
 ### Украинский
 
-[Языковой пакет](https://dl.bintray.com/olga-yakovleva/Android/RHVoice-language-Ukrainian-v1.5.apk), версия 1.5
+[Языковой пакет](https://dl.bintray.com/olga-yakovleva/Android/RHVoice-language-Ukrainian-v1.6.apk), версия 1.6
 
 #### Голоса
 
