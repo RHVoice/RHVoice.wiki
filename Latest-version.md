@@ -5,7 +5,7 @@
 
 ## NVDA
 
-[Main add-on](https://dl.bintray.com/olga-yakovleva/NVDA/RHVoice-1.0.0.nvda-addon), version 1.0.0
+[Main add-on](https://dl.bintray.com/olga-yakovleva/NVDA/RHVoice-1.0.2.nvda-addon), version 1.0.2
 
 ### Russian
 
