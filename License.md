@@ -40,6 +40,6 @@ To use the Georgian voice for such purposes, organizations and manufacturers mus
 * Beqa Gozalishvili <beqaprogger@gmail.com>
 * Vladimer Urdulashvili <vladimerurdulashvili@gmail.com>
 
-## Letícia-VOISS
+## Letícia-F123
 
 The voice is distributed under the [Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International Public License](https://creativecommons.org/licenses/by-nc-sa/4.0/).
