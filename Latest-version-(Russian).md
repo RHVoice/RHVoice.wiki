@@ -48,8 +48,8 @@
 
 ### Украинский
 
-* [Anatol](https://dl.bintray.com/olga-yakovleva/NVDA/RHVoice-voice-Ukrainian-Anatol-4.1.5.nvda-addon), версия 4.1.5
-* [Natalia](https://dl.bintray.com/olga-yakovleva/NVDA/RHVoice-voice-Ukrainian-Natalia-4.0.5.nvda-addon), версия 4.0.5
+* [Anatol](https://dl.bintray.com/olga-yakovleva/NVDA/RHVoice-voice-Ukrainian-Anatol-4.1.6.nvda-addon), версия 4.1.6
+* [Natalia](https://dl.bintray.com/olga-yakovleva/NVDA/RHVoice-voice-Ukrainian-Natalia-4.0.6.nvda-addon), версия 4.0.6
 
 ## SAPI 5
 
@@ -96,8 +96,8 @@
 
 ### Украинский
 
-* [Anatol](https://dl.bintray.com/olga-yakovleva/Exe/RHVoice-voice-Ukrainian-Anatol-v4.1.9-setup.exe), версия 4.1.9
-* [Natalia](https://dl.bintray.com/olga-yakovleva/Exe/RHVoice-voice-Ukrainian-Natalia-v4.0.9-setup.exe), версия 4.0.9
+* [Anatol](https://dl.bintray.com/olga-yakovleva/Exe/RHVoice-voice-Ukrainian-Anatol-v4.1.10-setup.exe), версия 4.1.10
+* [Natalia](https://dl.bintray.com/olga-yakovleva/Exe/RHVoice-voice-Ukrainian-Natalia-v4.0.10-setup.exe), версия 4.0.10
 
 ## Android
 
@@ -156,7 +156,7 @@
 
 ### Украинский
 
-[Языковой пакет](https://dl.bintray.com/olga-yakovleva/Android/RHVoice-language-Ukrainian-v1.7.apk), версия 1.7
+[Языковой пакет](https://dl.bintray.com/olga-yakovleva/Android/RHVoice-language-Ukrainian-v1.8.apk), версия 1.8
 
 #### Голоса
 

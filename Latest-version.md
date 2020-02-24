@@ -48,8 +48,8 @@
 
 ### Ukrainian
 
-* [Anatol](https://dl.bintray.com/olga-yakovleva/NVDA/RHVoice-voice-Ukrainian-Anatol-4.1.5.nvda-addon), version 4.1.5
-* [Natalia](https://dl.bintray.com/olga-yakovleva/NVDA/RHVoice-voice-Ukrainian-Natalia-4.0.5.nvda-addon), version 4.0.5
+* [Anatol](https://dl.bintray.com/olga-yakovleva/NVDA/RHVoice-voice-Ukrainian-Anatol-4.1.6.nvda-addon), version 4.1.6
+* [Natalia](https://dl.bintray.com/olga-yakovleva/NVDA/RHVoice-voice-Ukrainian-Natalia-4.0.6.nvda-addon), version 4.0.6
 
 ## SAPI 5
 
@@ -96,8 +96,8 @@
 
 ### Ukrainian
 
-* [Anatol](https://dl.bintray.com/olga-yakovleva/Exe/RHVoice-voice-Ukrainian-Anatol-v4.1.9-setup.exe), version 4.1.9
-* [Natalia](https://dl.bintray.com/olga-yakovleva/Exe/RHVoice-voice-Ukrainian-Natalia-v4.0.9-setup.exe), version 4.0.9
+* [Anatol](https://dl.bintray.com/olga-yakovleva/Exe/RHVoice-voice-Ukrainian-Anatol-v4.1.10-setup.exe), version 4.1.10
+* [Natalia](https://dl.bintray.com/olga-yakovleva/Exe/RHVoice-voice-Ukrainian-Natalia-v4.0.10-setup.exe), version 4.0.10
 
 ## Android
 
@@ -156,7 +156,7 @@ In most cases you should use the main app itself to install the voices. But if t
 
 ### Ukrainian
 
-[Language data package](https://dl.bintray.com/olga-yakovleva/Android/RHVoice-language-Ukrainian-v1.7.apk), version 1.7
+[Language data package](https://dl.bintray.com/olga-yakovleva/Android/RHVoice-language-Ukrainian-v1.8.apk), version 1.8
 
 #### Voices
 
