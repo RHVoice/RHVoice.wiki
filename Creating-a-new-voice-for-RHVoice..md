@@ -615,7 +615,7 @@ Initially, some parameters are set, but many of them requires setup (has a null 
 
 We'll return to setting some parameters in this file few times in further reading, but ofcourse, instead of editing the file many times, it can be done in one step.
 
-At the moment, we'll set the festdir, bindir, htk_bindir and hts22_bindir.
+At the moment, we'll set the festdir, bindir, htk_bindir, hts22_bindir and reaper_path.
 
 We can edit the file manually using nano, or automatically using the `jq` linux tool, used to query and modify files in JSON format.
 
@@ -625,6 +625,7 @@ Editing manually, make sure, that after pasting new key: value, you delete old k
 jq --arg pwd "$(pwd)" --arg tts "$(echo ~)/tts" \
 '.festdir=$tts+"/festival/"|
 .bindir=$tts+"/bin"|
+.reaper_path=$tts+"/REAPER/build/reaper"|
 .htk_bindir=$tts+"/htk341/bin"|
 .hts22_bindir=$tts+"/hts22/bin"' \
 training.cfg >training2.cfg &&
