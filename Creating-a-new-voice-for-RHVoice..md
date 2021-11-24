@@ -194,6 +194,12 @@ cd htk
 
 Before configuring, we must patch the configure removing `-m32` from CFLAGS parameter in line 5507, so:
 ```
+sed -i "5507s/-m32 //" configure
+```
+
+We can now check proper patching in nano:
+
+```
 nano +5507 configure
 ```
 
@@ -214,7 +220,7 @@ The `$(echo ~)/tts/htk341` seems a bit strange, but we used earlier similar `$(p
 Basically, dollar and parentheses means for Bash (commands interpreter): run command in parentheses and place result inside the command line.
 If instead `$(echo ~)` we would use `~` character only, the configure script will  answer, that prefix must be an absolute path.
 
-Before running make, we must automatically replace spaces to tab characters at the beginning of `HLMTools/Makefile`. Spaces was good in MakeFile years ago, but not now.
+Before running make, we must automatically replace spaces to tab characters in line 77 of `HLMTools/Makefile`. Spaces was good in MakeFile years ago, but not now.
 
 ```
 sed -i '77s/        /\t/' HLMTools/Makefile
