@@ -13,13 +13,11 @@ This tutorial  is divided into 3 parts:
 - Part 3. Generating the voice for RHVoice.
 
 ## Warning: work in progress
-This text is a work in progress, version 0.4.
+This text is a work in progress.
 Part 1 and 2 are complete, but some questions related to RHVoice, are still open.
 
 - How to generate 16 KHz voice variant without repeating audio importing and training?
-- What is purpose of realign step in voice-building-utils?
 - How to solve the [Assertion error during F0 extraction](#assertion_error) and is proposed workaround correct?
-- x2x : warning: input data is over the range of type 'short'! Should this warning be ignored, or means that something went wrong?
 - Is Python2 still needed for RHVoice tools, or will Python3 work ([issue 187](https://github.com/RHVoice/RHVoice/issues/187) is still open)?
 - What is `"test"` key in training.cfg for, when the `$engin=1` step is commented out in Config.pm?
 
@@ -967,18 +965,6 @@ To test the voice, we'll use RHVoice-test program, saving output in wav file:
 echo "This is just a simple test of this speech synthesis." |
 ../RHVoice/local/bin/RHVoice-test -p Myvoice -o ./test.wav
 ```
-
-## Realigning
-This step is optional.
-
-```
-../RHVoice/src/scripts/general/voice-building-utils realign
-```
-`realigned/$ver` folder is created, data/labels/full.mlf and data/labels/mono.mlf are updated to point to realigned label files.
-
-`$ver` in scripts/Config.pm is increased, so results of next training will be placed in 'voices/qst001/ver2` folder.
-
-After realign, make lpf, training and voice exporting of new version must be repeated.
 
 ### 16 KHz version
 The 16 KHz version of voice must be provided, and is used in minimal quality RHVoice synthesizer mode.
