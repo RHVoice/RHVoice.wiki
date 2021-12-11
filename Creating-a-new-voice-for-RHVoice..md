@@ -261,7 +261,7 @@ tar -xvf HTK-3.4.1.tar.gz
 tar -xvf HDecode-3.4.1.tar.gz
 cd htk
 patch -p1 -d . < ../HTS-2.3_for_HTK-3.4.1.patch
-./configure --prefix=$(echo ~)/tts/hts23
+./configure --prefix=$(echo ~)/tts/hts23 CFLAGS="-DARCH=linux"
 mkdir $(echo ~)/tts/hts23
 make
 make install
