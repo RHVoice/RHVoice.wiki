@@ -527,22 +527,6 @@ cd ..
 
 We called the scons with `dev=True` to compile tools needed  for voice development.
 
-### REAPER
-The tool name may be a bit confusing, as the Reaper is a very accessible and advanced sound editor (www.reaper.fm)...
-Here we'll need other one: "REAPER: Robust Epoch And Pitch EstimatoR".
-
-```
-cd ~/tts
-git clone https://github.com/google/REAPER.git
-cd REAPER
-mkdir build
-cd build
-cmake ..
-make
-```
-
-Instead of the configure step executed before make, we did the `cmake` command. It's an other one doing work similar to configure, but in an other way, and possibly better for its' authors and users.
-
 ### Audio dataset
 To make results easier to compare, we'll use the English CMU SLT dataset, in originaly published version, not the "demo" prepared by HTS team.
 
@@ -619,7 +603,7 @@ Initially, some parameters are set, but many of them requires setup (has a null 
 
 We'll return to setting some parameters in this file few times in further reading, but ofcourse, instead of editing the file many times, it can be done in one step.
 
-At the moment, we'll set the festdir, bindir, htk_bindir, hts22_bindir and reaper_path.
+At the moment, we'll set the festdir, bindir and htk_bindir, hts22_bindir.
 
 We can edit the file manually using nano, or automatically using the `jq` linux tool, used to query and modify files in JSON format.
 
@@ -629,8 +613,8 @@ Editing manually, make sure, that after pasting new key: value, you delete old k
 jq --arg pwd "$(pwd)" --arg tts "$(echo ~)/tts" \
 '.festdir=$tts+"/festival/"|
 .bindir=$tts+"/bin"|
-.reaper_path=$tts+"/REAPER/build/reaper"|
 .htk_bindir=$tts+"/htk341/bin"|
+.f0_method="sptk_reaper"|
 .hts22_bindir=$tts+"/hts22/bin"' \
 training.cfg >training2.cfg &&
 mv training2.cfg training.cfg
@@ -715,7 +699,7 @@ In the file `cmu_us_slt_arctic/f0range` we find values from 110 to 250 Hz.
 Those values, as calculated by scientists, are probably correct for this dataset, but what about our own recordings?
 We have no clue about minimum and maximum f0 of the voice.
 
-It's where the REAPER tool is used.
+It's where the sptk_reaper tool is used.
 in RHVoice this step is automated: min and max F0 is calculated for each file, and then values are stored in training.cfg.
 
 ```
@@ -965,6 +949,18 @@ To test the voice, we'll use RHVoice-test program, saving output in wav file:
 echo "This is just a simple test of this speech synthesis." |
 ../RHVoice/local/bin/RHVoice-test -p Myvoice -o ./test.wav
 ```
+
+## Realigning
+This step is optional and may improve voice quality.
+
+```
+../RHVoice/src/scripts/general/voice-building-utils realign
+```
+`realigned/$ver` folder is created, data/labels/full.mlf and data/labels/mono.mlf are updated to point to realigned label files.
+
+`$ver` in scripts/Config.pm is increased, so results of next training will be placed in 'voices/qst001/ver2` folder.
+
+After realign, make lpf, training and voice exporting of new version must be repeated.
 
 ### 16 KHz version
 The 16 KHz version of voice must be provided, and is used in minimal quality RHVoice synthesizer mode.
