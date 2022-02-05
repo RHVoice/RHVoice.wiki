@@ -12,15 +12,6 @@ This tutorial  is divided into 3 parts:
 - Part 2. Running original HTS demo CMU ARCTIC SLT, to be sure, that everything works as it should.
 - Part 3. Generating the voice for RHVoice.
 
-## Warning: work in progress
-This text is a work in progress.
-Part 1 and 2 are complete, but some questions related to RHVoice, are still open.
-
-- How to generate 16 KHz voice variant without repeating audio importing and training?
-- How to solve the [Assertion error during F0 extraction](#assertion_error) and is proposed workaround correct?
-- Is Python2 still needed for RHVoice tools, or will Python3 work ([issue 187](https://github.com/RHVoice/RHVoice/issues/187) is still open)?
-- What is `"test"` key in training.cfg for, when the `$engin=1` step is commented out in Config.pm?
-
 # Part 1.  Installation of common tools.
 Login to your Linux system.
 If not using WSL2, but connecting to external server, run the screen session in case of connection interruption.
