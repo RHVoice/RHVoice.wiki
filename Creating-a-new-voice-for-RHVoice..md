@@ -489,14 +489,14 @@ sudo apt-get install scons
 sudo apt-get install sox
 ```
 
-### Python 2 and pip2
-This step probably already or at some near future point in time will be not needed, if everything will be Python3 compatible.
+### Python 3 and pip3
+Both tools are most probably already installed, but just for completeness:
+
 ```
-sudo apt-get install python2
-curl https://bootstrap.pypa.io/pip/2.7/get-pip.py --output get-pip.py
-sudo python2 get-pip.py
-pip2 install numpy
-pip2 install scipy
+sudo apt-get install python3
+sudo apt-get install python3-pip
+pip3 install numpy
+pip3 install scipy
 ```
 
 ### Cloning the repo
