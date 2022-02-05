@@ -613,20 +613,6 @@ mv training2.cfg training.cfg
 
 We're creating an updated training.cfg in training2.cfg file, and then replacing original by updated version.
 
-### Patching Makefile.in
-It's the same step, we know from part 2, when we patched the Makefile.in of "HTS-demo_CMU-ARCTIC-SLT" before running configure:
-
-So:
-```
-nano +52 Makefile.in
-```
-
-and the line after modifications should look like below:
-
-```
-	@PERL@ ./scripts/Training.pl ./scripts/Config.pm >> log 2>&1
-```
-
 ### Configure
 This step is managed by voice-building-utils, which automatically sets needed parameters calling ./configure.
 After calling it, the confirmation will be displayed, and if the given paths are correct, simple confirm by pressing "y" and Enter.
