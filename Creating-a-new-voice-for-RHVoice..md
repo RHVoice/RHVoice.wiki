@@ -762,6 +762,25 @@ cd ..
 
 Analysis consist of features target (in our case mgc generation), and cmp target (combined training features in cmp folder).
 
+### alternative mgc generation and analysis {#mgc}
+```
+Note that from now on, we can generate MGC without the analysis step, so that this step is more enhanced.
+Note the following:
+MGC generation is the pitch extraction step. It aims to analyse the proper intonation of the voice, thus enhancing voice quality. 
+To use the new mgc extractor and vocoder, firstly we need to install pyworld using pip. So:
+pip install pyworld
+or, if we have python 2 alongside it, we issue:
+pip 3 install pyworld
+If we try to issue the installation command using py2, we will get the error during the pep517 package building.
+Now, we can issue the command
+../RHVoice/src/scripts/general/voice-building-utils extract-mgc
+After that, we are going to do the training data generation.
+cd data
+make cmp
+After the process finishes, we are going back to the parent directory.
+cd ,,
+Now, we are ready for the next step. 
+
 ### Resynthetizing {#synth}
 ```
 ../RHVoice/src/scripts/general/voice-building-utils synth
