@@ -689,14 +689,14 @@ Summary of the process is:
 Saved in training.cfg: 109 - 273 HZ.
 ```
 
-### Extracting LF0 {#f0-extract}
+### Extracting LF0
 This step is one of steps replacing the original features target in data Makefile we discussed in HTS-demo in part 2.
 
 ```
 ../RHVoice/src/scripts/general/voice-building-utils extract-f0
 ```
 
-#### Assertion error {#assertion_error}
+#### Assertion error
 
 After few hundrets of files, we get unexpected output:
 ```
@@ -799,7 +799,7 @@ After the process finished, we went back to the parent directory.
 
 Now, we are ready for the next step. 
 
-### Resynthetizing {#synth}
+### Resynthetizing
 ```
 ../RHVoice/src/scripts/general/voice-building-utils synth
 ```
