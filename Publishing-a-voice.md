@@ -1,5 +1,3 @@
-# Publishing your voice
-
 This page is for contributors of new voices. It outlines the steps you
 need to take to make your voice available to users. Links to more
 detailed descriptions are also given.
