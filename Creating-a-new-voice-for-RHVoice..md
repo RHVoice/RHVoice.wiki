@@ -58,7 +58,7 @@ The packages above are needed to build all tools properly
 ## praat binary
 To make the things a bit more complicated, we will need to Use the praat portable console version, not the one provided in your package's repo. That is because of the following:
 * a) the last praat, which works with our voice-building-utils in RHVoice, is 6.1.42. 
-* b) this version of praat provides bugfixes, not included in the praat version which is not included in your distribution's package repositories.
+* b) This version of praat provides bugfixes, not included in the praat version provided by your distro package maintainer.
 ```
 curl -O https://github.com/praat/praat/releases/download/v6.1.42/praat6142_linux64barren.tar.gz
 tar -xvf praat6142_linux64barren.tar.gz
