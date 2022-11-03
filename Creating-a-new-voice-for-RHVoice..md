@@ -8,9 +8,9 @@ The knowledge of digital audio processing, recording, mastering, cutting is obvi
 
 This tutorial  is divided into 3 parts:
 
-- Part 1. Installation of common tools.
-- Part 2. Running original HTS demo CMU ARCTIC SLT, to be sure, that everything works as it should.
-- Part 3. Generating the voice for RHVoice.
+- Part 1. Installation of common tools and system dependencies, which need them.
+- Part 2. Running original HTS demo CMU ARCTIC SLT, to be sure, that everything works as it should. This step is optional.
+- Part 3. Training the real voice for RHVoice.
 
 # Part 1.  Installation of common tools.
 Login to your Linux system.
@@ -20,11 +20,11 @@ If not using WSL2, but connecting to external server, run the screen session in 
 screen
 ```
 
-To send screen session into background press `ctrl+a` then `d` key.
+To send screen session into background press the shortcut `ctrl+a` then the letter `d`.
 To restore screen (even after reconnection) type `screen -r`
 
 Below instructions assume, that `/home/user/` is the user's home folder.
-In case of other user name, simply change `/home/user/` to e.g. `/home/john/` in all occurences.
+In case of other user name, simply change `/home/user/` to e.g. `/home/john/` in all occurrences.
 
 Using tilde `~` character can be conveniently used in commands for replacing path to user home directory.
 It probably will not work placed in some configuration files, so we'll sometimes need to use full path.
@@ -37,13 +37,31 @@ mkdir ~/tts
 cd ~/tts
 ```
 
-## Speech dispatcher and Praat
-Now it's time to install two needed packages: Speech Dispatcher, and Praat program.
+## Speech dispatcher dev headers
+Now it's time to install speech dispatcher development header libraries.
 
 ```
 sudo apt-get install libspeechd-dev
-sudo apt-get install praat
 ```
+In this part, we will also install other dependencies needed for compilation, to avoid installing these later, so that we can proceed further without any error.
+```
+sudo apt install gnulib
+sudo apt install libx11-dev
+sudo apt install libncurses-dev
+sudo apt install gawk
+sudo apt install csh
+sudo apt install python-is-python3 python3-pip sox scons
+sudo apt install libasound2-dev
+```
+The packages above are needed to build all tools properly
+
+## praat binary
+To make the things a bit more complicated, we will need to Use the praat portable console version, not the one provided in your package's repo. That is because of the following:
+a) the last praat, which works with our voice-building-utils in RHVoice, is 6.1.40. 
+b) this version of praat provides bugfixes, not included in the praat version which is not included in your distribution's package repositories.
+curl -O https://github.com/praat/praat/releases/download/v6.1.42/praat6142_linux64barren.tar.gz
+tar -xvf praat6142_linux64barren.tar.gz
+When you have downloaded and installed praat, you will just need to write it's path to the config file.
 
 ## Festival and Speech tools
 
@@ -77,12 +95,7 @@ cd ..
 ## Speech Signal Processing Toolkit (SPTK)
 > [Speech Signal Processing Toolkit (SPTK)](http://sp-tk.sourceforge.net/) is a suite of speech signal processing tools for UNIX environments, e.g., LPC analysis, PARCOR analysis, LSP analysis, PARCOR synthesis filter, LSP synthesis filter, vector quantization techniques, and other extended versions of them.
 
-CSH package is required by SPTK 3.11, so we'll install it:
-
-```
-sudo apt-get install csh
-```
-
+We have installed all needed dependencies so, we are ready to prepare the SPTK
 Now, we'll download and uncompress the SPTK source files.
 
 ```
@@ -109,7 +122,7 @@ Some much older GCC would compile our SPTK without errors, but installation of s
 #### Patching psgr.h.
 First patch is to add extern before struct in line 46 of file psgr.h.
 
-We could open the file, press `ctrl+shift+-` and manually enter line number 46, or use interesting feature of nano editor allowing to open the file in desired line:
+We could open the file, press `ctrl+shift+-` and manually enter line number 46, or use interesting feature of nano editor which allows us to open the file in desired line:
 
 ```
 nano +46 bin/psgr/psgr.h
@@ -121,7 +134,7 @@ The line after modification should look like below one:
 extern struct bbmargin {               /*  Bounding Box Margin  */
 ```
 
-Save file and exit nano by pressing ctrl+x, then y, and confirming old file name by pressing Enter.
+Save file and exit nano by pressing ctrl+x, then y, and confirm old file name by pressing Enter.
 
 #### Patching psgr.c.
 ```
@@ -157,7 +170,7 @@ Unfortunately, it's not a library itself, but a patch for HTK library, which mus
 
 To make things even more interesting, getting the HTK and HD Code components, requires registration on the authors' website.
 
-Seems a bit complicated, so let's go step by step.
+It seems a bit complicated, so let's go step by step.
 
 ### HTK registration
 - First, go to [HTK registration page](https://htk.eng.cam.ac.uk/register.shtml).
@@ -295,7 +308,7 @@ rm -r hts_engine_API-1.10
 
 New package is installed in `~/tts/hts_engine_api110` and we're ready to go to part 2 of this tutorial.
 
-# Part 2. Running original HTS demo CMU ARCTIC SLT.
+# Part 2. (optional), can be skipped, Running original HTS demo CMU ARCTIC SLT.
 The goal of this part is to ensure, that all downloaded components work correctly, so we'll be able to start in RHVoice way in next part.
 CMU arctic SLT is one of sample voice data used by Festival speech synthesis system.
 
@@ -482,21 +495,16 @@ Comparing the `voices/q001/ver1` folder to some RHVoice voice folder, e.g. `AppD
 The goal of this part is to create fully qualified voice for RHVoice.
 
 ## Installation
-We'll need few more things installed.
+We installed all needed dependencies. In the next step, we are going to install python tools which are used by voice building utils.
 
 ```
-sudo apt-get install scons
-sudo apt-get install sox
+pip install matplotlib argparse cython pysoundfile
+pip install numpy scipy webrtcvad pyworld
 ```
-
-### Python 3 and pip3
-Both tools are most probably already installed, but just for completeness:
-
+Before going forward, we need to install one more package needed for training the voices, that is parallel perl module, which allows us to specify more processor cores for speeding up training. For now, we can specify up to 4 cores.
+We will also install jq to make our life easier whe editing json syntax structure.
 ```
-sudo apt-get install python3
-sudo apt-get install python3-pip
-pip3 install numpy
-pip3 install scipy
+sudo apt install libparallel-forkmanager-perl jq
 ```
 
 ### Cloning the repo
@@ -519,7 +527,7 @@ cd ..
 We called the scons with `dev=True` to compile tools needed  for voice development.
 
 ### Audio dataset
-To make results easier to compare, we'll use the English CMU SLT dataset, in originaly published version, not the "demo" prepared by HTS team.
+To make results easier to compare, we'll use the English CMU SLT dataset, in originally published version, not the "demo" prepared by HTS team.
 
 ```
 cd ~/tts
@@ -592,7 +600,7 @@ The training.cfg is the main configuration file of voice building in RHVoice.
 
 Initially, some parameters are set, but many of them requires setup (has a null value).
 
-We'll return to setting some parameters in this file few times in further reading, but ofcourse, instead of editing the file many times, it can be done in one step.
+We'll return to setting some parameters in this file few times in further reading, but of course, instead of editing the file many times, it can be done in one step.
 
 At the moment, we'll set the festdir, bindir and htk_bindir, hts22_bindir.
 
@@ -605,21 +613,14 @@ jq --arg pwd "$(pwd)" --arg tts "$(echo ~)/tts" \
 '.festdir=$tts+"/festival/"|
 .bindir=$tts+"/bin"|
 .htk_bindir=$tts+"/htk341/bin"|
-.f0_method="sptk_reaper"|
+.praat_path=$tts+"/praat"|
+.f0_method="praat-ac|sptk_reaper"|
 .hts22_bindir=$tts+"/hts22/bin"' \
 training.cfg >training2.cfg &&
 mv training2.cfg training.cfg
 ```
 
 We're creating an updated training.cfg in training2.cfg file, and then replacing original by updated version.
-
-### Configure
-This step is managed by voice-building-utils, which automatically sets needed parameters calling ./configure.
-After calling it, the confirmation will be displayed, and if the given paths are correct, simple confirm by pressing "y" and Enter.
-
-```
-../RHVoice/src/scripts/general/voice-building-utils  configure
-```
 
 ### Prepare wav folder
 Normally we'd create the wav folder, and copy all our audio files to it.
@@ -632,8 +633,9 @@ cp -s ../../cmu_us_slt_arctic/wav/* ./
 cd ..
 ```
 
-### Import recordings
-Next step is to convert our wave files to raw format, used by HTS training process.
+### Configure
+This step is managed by voice-building-utils, which automatically sets needed parameters calling ./configure.
+After calling it, the confirmation will be displayed, and if the given paths are correct, simple confirm by pressing "y" and Enter.
 
 Before doing it, we must edit our training.cfg and set:
 
@@ -646,9 +648,21 @@ jq --arg pwd "$(pwd)" \
 training.cfg >training2.cfg &&
 mv training2.cfg training.cfg
 ```
+Now, we can safely run:
+```
+../RHVoice/src/scripts/general/voice-building-utils  configure
+```
 
+
+### Import recordings
+Next step is to convert our wave files to raw format, used by HTS training process.
 "myvoice" is the test name, in real scenario we would set an other.
-
+Before calling the script, we should give the permissions to praat to operate
+```
+cd ..
+chmod +x praat
+cd rhvork
+```
 Now we can call:
 
 ```
@@ -674,10 +688,13 @@ AC_ARG_VAR([UPPERF0],[upper limit for F0 extraction in Hz (default=280)])
 In the file `cmu_us_slt_arctic/f0range` we find values from 110 to 250 Hz.
 
 Those values, as calculated by scientists, are probably correct for this dataset, but what about our own recordings?
-We have no clue about minimum and maximum f0 of the voice.
-
-It's where the sptk_reaper tool is used.
-in RHVoice this step is automated: min and max F0 is calculated for each file, and then values are stored in training.cfg.
+We have no clue about minimum and maximum f0 of the voice. It's where the sptk_reaper tool is used.
+We can go in the two possible directions:
+a) editing the training.cfg manually and changing the lower and upper values as suggested values (these calculated by the scientists), and then skip guessing below or,
+b) proceed to the guessing range
+If we proceed to the option b), we do as follows:
+If we use the option a), we can edit the ranges, and safely ignore the guessing step. 
+Guessing is needed when we don't know the speakers f0. 
 
 ```
 ../RHVoice/src/scripts/general/voice-building-utils guess-f0-range
@@ -698,6 +715,7 @@ This step is one of steps replacing the original features target in data Makefil
 
 #### Assertion error
 
+This error appears, when we set non-combined method for extracting f0. That is not the case for our setup, so we don't need to worry about it.
 After few hundrets of files, we get unexpected output:
 ```
 Processing RHVoice_myvoice_0626
@@ -761,27 +779,14 @@ cd ..
 ```
 
 Analysis consist of features target (in our case mgc generation), and cmp target (combined training features in cmp folder).
+This method is recommended for low voices and low quality audio.
 
 ### alternative mgc generation and analysis
 
 Note that from now on, we can generate MGC without the analysis step, so that this step is more enhanced.
 Note the following:
 MGC generation is the pitch extraction step. It aims to analyse the proper intonation of the voice, thus enhancing voice quality. 
-To use the new mgc extractor and vocoder, firstly we need to install pyworld using pip. So:
-
-```
-pip install pyworld
-```
-
-or, if we have python 2 alongside it, we issue:
-
-```
-pip 3 install pyworld
-```
-
-If we try to issue the installation command using py2, we will get the error during the pep517 package building.
-
-Now, we can issue the command
+This step is recommended  if you have the high quality audio .
 
 ```
 ../RHVoice/src/scripts/general/voice-building-utils extract-mgc
@@ -808,7 +813,7 @@ Resynthesizes the audio phrases from .raw files processing it using .lf0 and .mg
 
 Result is placed in data/synth/*.wav.
 
-Sounds similar to the result voice synthesizer which will be created.
+It sounds similar to the resulting voice synthesizer which will be created.
 
 Some clicks and short beeps, are artifacts related to resynthesis, and will not be present in generated voice.
 
@@ -890,6 +895,14 @@ mv training2.cfg training.cfg
 ```
 
 ### Segmenting
+In this step, RHVoice tools convert our transcript to phonemes and creates the mono labels and the basic model structure.
+Our language data are involved in this process, too!
+Before we start this process, we can edit the training.cfg file and turn on the silence detection in order to detect the pauses properly.
+To do that, we add the following line in the training.cfg:
+```
+"seg_init_sil": "true",
+```
+
 We start this step by executing:
 
 ```
@@ -923,7 +936,7 @@ Because we finished previously the Makefile analysis step, we're done with Makef
 ../RHVoice/src/scripts/general/voice-building-utils make-questions
 ```
 
-Creates data/questions.
+Creates data/questions. These questions are derived from the language data, especially phonemes.xml.
 
 ###  Creating LPF
 ```
@@ -937,6 +950,10 @@ Creates files in `voices/qst001/ver1`:
 - lpf.win1: constant numerical values.
 
 ### Training
+Tip: before running training, we can edit the config.pm file in the scripts directory to use more processor cores to slightly improve training speed:
+For example:
+$NUMPROC = 4;
+
 We run training process by executing:
 
 ```
