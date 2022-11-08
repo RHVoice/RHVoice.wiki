@@ -196,24 +196,14 @@ tar -xvf HTK-3.4.1.tar.gz
 cd htk
 ```
 
-Before configuring, we must patch the configure removing `-m32` from CFLAGS parameter in line 5507, so:
+Before configuring and compiling, we need to install 32-bit tools, so:
 ```
-sed -i "5507s/-m32 //" configure
-```
-
-We can now check proper patching in nano:
-
-```
-nano +5507 configure
+apt install gcc-multilib
+dpkg --add-architecture i386
+apt update
+apt install libx11-dev:i386
 ```
 
-And line after modification:
-
-```
-				CFLAGS="-ansi -D_SVID_SOURCE -DOSS_AUDIO -D'ARCH=\"$host_cpu\"' $CFLAGS"
-```
-
-We disabled 32-bit compilation, which by default would not be possible, due to lack of 32-bit c header files on 64-bit systems.
 
 ```
 ./configure --prefix=$(echo ~)/tts/htk341
