@@ -606,7 +606,7 @@ jq --arg pwd "$(pwd)" --arg tts "$(echo ~)/tts" \
 .bindir=$tts+"/bin"|
 .htk_bindir=$tts+"/htk341/bin"|
 .praat_path=$tts+"/praat"|
-.f0_method="praat-ac|sptk_reaper"|
+.f0_method="praat_ac|sptk_reaper"|
 .hts22_bindir=$tts+"/hts22/bin"' \
 training.cfg >training2.cfg &&
 mv training2.cfg training.cfg
