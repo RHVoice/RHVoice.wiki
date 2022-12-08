@@ -56,14 +56,18 @@ sudo apt install libasound2-dev
 The packages above are needed to build all tools properly
 
 ## praat binary
-To make the things a bit more complicated, we will need to Use the praat portable console version, not the one provided in your package's repo. That is because of the following:
-* a) the last praat, which works with our voice-building-utils in RHVoice, is 6.1.42. 
-* b) This version of praat provides bugfixes, not included in the praat version provided by your distro package maintainer.
+From now on, we have two options to optain praat:
+* a) use the package manager of our distro or,
+* b) we can use the portable version of praat, and place it somewhere. The newer the praat, the faster the processing, and there is a possibility to have better results, plus latest praat includes the latest bugfixes.
+To download the latest portable version of praat, you can issue the following command
 ```
-curl -O https://github.com/praat/praat/releases/download/v6.1.42/praat6142_linux64barren.tar.gz
-tar -xvf praat6142_linux64barren.tar.gz
+wget https://github.com/praat/praat/releases/download/v6.3.02/praat6302_linux64barren.tar.gz
+tar -xvf praat6302_linux64barren.tar.gz
 ```
 When you have downloaded and installed praat, you will just need to write it's path to the config file.
+If you want to install praat from your package repos, please issue your respective commands, for example:
+sudo apt install praat
+Praat in debian or ubuntu is older than it is in the wild. Newest portable version is recommended, because it's stable and more bug-free.
 
 ## Festival and Speech tools
 
