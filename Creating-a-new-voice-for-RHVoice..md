@@ -51,8 +51,9 @@ sudo apt install libncurses-dev
 sudo apt install gawk
 sudo apt install csh
 sudo apt install python-is-python3 python3-pip sox scons
-sudo apt install libasound2-dev
+sudo apt install libasound2-dev wget
 ```
+The wget is needed when downloading praat.
 The packages above are needed to build all tools properly
 
 ## praat binary
