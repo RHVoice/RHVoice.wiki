@@ -306,6 +306,12 @@ rm -r hts_engine_API-1.10
 New package is installed in `~/tts/hts_engine_api110` and we're ready to go to part 2 of this tutorial.
 
 # Part 2. (optional), can be skipped, Running original HTS demo CMU ARCTIC SLT.
+This part is optional, intended for interested users only.
+<details>
+<summary>
+Show me this optional steps.
+</summary>
+
 The goal of this part is to ensure, that all downloaded components work correctly, so we'll be able to start in RHVoice way in next part.
 CMU arctic SLT is one of sample voice data used by Festival speech synthesis system.
 
@@ -487,6 +493,8 @@ All files are stored in somefolder/q001/ver1/, where somefolder is:
 Comparing the `voices/q001/ver1` folder to some RHVoice voice folder, e.g. `AppData\Roaming\nvda\addons\RHVoice-voice-English-Slt\data\24000` we see, that files lists are similar:
 - Both contains: dur.pdf, lf0 (.pdf, .win1, .win2, .win3), mgc (.pdf, .win1, .win2, .win3), tree-dur.inf, tree-lf0.inf, tree-mgc.inf.
 - Only RHVoice contains: bap (.pdf, .win1, .win2, .win3), bpf.txt, tree-bap.inf, and voice.data.
+
+</details>
 
 # Part 3. Creating the real voice for RHVoice.
 The goal of this part is to create fully qualified voice for RHVoice.
