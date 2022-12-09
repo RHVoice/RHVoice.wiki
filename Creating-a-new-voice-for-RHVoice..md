@@ -306,10 +306,10 @@ rm -r hts_engine_API-1.10
 New package is installed in `~/tts/hts_engine_api110` and we're ready to go to part 2 of this tutorial.
 
 # Part 2. (optional), can be skipped, Running original HTS demo CMU ARCTIC SLT.
-This part is optional, intended for interested users only.
+This part is optional, intended only for advanced users, who wants to better understand the internal of voice creation processes.
 <details>
 <summary>
-Show me this optional steps.
+Show me this optional content.
 </summary>
 
 The goal of this part is to ensure, that all downloaded components work correctly, so we'll be able to start in RHVoice way in next part.
