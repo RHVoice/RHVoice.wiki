@@ -625,6 +625,12 @@ training.cfg >training2.cfg &&
 mv training2.cfg training.cfg
 ```
 
+Note: if you're using praat installed as a system package, set the `praat_path` to simply praat command, replacing apropriate above line by:
+
+```
+.praat_path="praat"|
+```
+
 We're creating an updated training.cfg in training2.cfg file, and then replacing original by updated version.
 
 ### Prepare wav folder
@@ -653,21 +659,85 @@ jq --arg pwd "$(pwd)" \
 training.cfg >training2.cfg &&
 mv training2.cfg training.cfg
 ```
+
 Now, we can safely run:
+
 ```
 ../RHVoice/src/scripts/general/voice-building-utils  configure
 ```
 
+### Converting transcript to ssml
+In RHVoice the transcript should be stored in ssml file.
+
+Each single phrase of this file should be synchronized with ordered alphabetically audio files, so first phrase should transcribe wav/arctic_a0001.wav, and last one the file arctic_b0539.wav.
+
+In cmu_us_slt_arctic/etc/txt.done.data we have each phrase in single line, formatted as follows:
+
+```
+( arctic_a0001 "Author of the danger trail, Philip Steels, etc." )
+( arctic_a0002 "Not at this particular case, Tom, apologized Whittemore." )
+...
+( arctic_b0538 "At the best, they were necessary accessories." )
+( arctic_b0539 "You were making them talk shop, Ruth charged him." )
+```
+
+We'd like to convert it into ssml format, as follows:
+
+```
+<speak xml:lang="en">
+<s> Author of the danger trail, Philip Steels, etc. </s>
+<s> Not at this particular case, Tom, apologized Whittemore. </s>
+...
+<s> At the best, they were necessary accessories. </s>
+<s> You were making them talk shop, Ruth charged him. </s>
+</speak>
+```
+
+The task is simple using any programming language, but even simpler from the command line using sed and regular expressions.
+
+```
+printf "<speak xml:lang=\"en\">\n" >prompts.ssml &&
+sed -re 's/\([^"]*\"/<s> /g;s/\" \)/ <\/s>/g' \
+<../cmu_us_slt_arctic/etc/txt.done.data \
+>> prompts.ssml &&
+printf "</speak>\n" >>prompts.ssml
+```
+
+We have now prompts.ssml in our current directory.
+
+### Preparing test.ssml
+One more thing is to manually prepare test.ssml file.
+It will be used to generate labels/gen, which will not be synthesized, but for probably historical reasons, the file is required.
+
+```
+echo '<speak xml:lang="en">
+<s> This is just a test. </s>
+</speak>' >test.ssml
+```
+
+### Text and test in training.cfg
+Now in training.cfg we must put paths to our prompts and test file:
+
+```
+jq --arg pwd "$(pwd)" \
+'.text=$pwd+"/prompts.ssml"|
+.test=$pwd+"/test.ssml"' \
+training.cfg >training2.cfg &&
+mv training2.cfg training.cfg
+```
 
 ### Import recordings
 Next step is to convert our wave files to raw format, used by HTS training process.
 "myvoice" is the test name, in real scenario we would set an other.
-Before calling the script, we should give the permissions to praat to operate
+
+Before calling the script, we should give the permissions to praat to operate in case it was downloaded as a binary, not installed as package, and if for some reason the execute attribute wasn't set after unpacking the binary.
+
 ```
 cd ..
 chmod +x praat
 cd rhvork
 ```
+
 Now we can call:
 
 ```
@@ -695,8 +765,10 @@ In the file `cmu_us_slt_arctic/f0range` we find values from 110 to 250 Hz.
 Those values, as calculated by scientists, are probably correct for this dataset, but what about our own recordings?
 We have no clue about minimum and maximum f0 of the voice. It's where the sptk_reaper tool is used.
 We can go in the two possible directions:
+
 a) editing the training.cfg manually and changing the lower and upper values as suggested values (these calculated by the scientists), and then skip guessing below or,
 b) proceed to the guessing range
+
 If we proceed to the option b), we do as follows:
 If we use the option a), we can edit the ranges, and safely ignore the guessing step. 
 Guessing is needed when we don't know the speakers f0. 
@@ -837,75 +909,16 @@ rm -r data/lf0
 ../RHVoice/src/scripts/general/voice-building-utils synth
 ```
 
-After processing the audio, it's time to work on our transcript, and label files generation.
-
-### Converting transcript to ssml
-In RHVoice the transcript should be stored in ssml file.
-
-Each single phrase of this file should be synchronized with ordered alphabetically audio files, so first phrase should transcribe wav/arctic_a0001.wav, after conversion being RHVoice_myvoice_0001.wav, and last one the file arctic_b0539.wav after conversion being RHVoice_myvoice_1132.wav.
-
-In cmu_us_slt_arctic/etc/txt.done.data we have each phrase in single line, formatted as follows:
-
-```
-( arctic_a0001 "Author of the danger trail, Philip Steels, etc." )
-( arctic_a0002 "Not at this particular case, Tom, apologized Whittemore." )
-...
-( arctic_b0538 "At the best, they were necessary accessories." )
-( arctic_b0539 "You were making them talk shop, Ruth charged him." )
-```
-
-We'd like to convert it into ssml format, as follows:
-
-```
-<speak xml:lang="en">
-<s> Author of the danger trail, Philip Steels, etc. </s>
-<s> Not at this particular case, Tom, apologized Whittemore. </s>
-...
-<s> At the best, they were necessary accessories. </s>
-<s> You were making them talk shop, Ruth charged him. </s>
-</speak>
-```
-
-The task is simple using any programming language, but even simpler from the command line using sed and regular expressions.
-
-```
-printf "<speak xml:lang=\"en\">\n" >prompts.ssml &&
-sed -re 's/\([^"]*\"/<s> /g;s/\" \)/ <\/s>/g' \
-<../cmu_us_slt_arctic/etc/txt.done.data \
->> prompts.ssml &&
-printf "</speak>\n" >>prompts.ssml
-```
-
-We have now prompts.ssml in our current directory.
-
-### Preparing test.ssml
-One more thing is to manually prepare test.ssml file.
-It will be used to generate labels/gen, which will not be synthesized, but for probably historical reasons, the file is required.
-
-```
-echo '<speak xml:lang="en">
-<s> This is just a test. </s>
-</speak>' >test.ssml
-```
-
-### Text and test in training.cfg
-Now in training.cfg we must put paths to our prompts and test file:
-
-```
-jq --arg pwd "$(pwd)" \
-'.text=$pwd+"/prompts.ssml"|
-.test=$pwd+"/test.ssml"' \
-training.cfg >training2.cfg &&
-mv training2.cfg training.cfg
-```
-
 ### Segmenting
 In this step, RHVoice tools convert our transcript to phonemes and creates the mono labels and the basic model structure.
-Our language data are involved in this process, too!
+
 Before we start this process, we can edit the training.cfg file and turn on the silence detection in order to detect the pauses properly.
-To do that, we add the following line in the training.cfg:
+To do that, we add the following parameter in the training.cfg:
+
 ```
-"seg_init_sil": "true",
+jq '.seg_init_sil="true"' \
+training.cfg >training2.cfg &&
+mv training2.cfg training.cfg
 ```
 
 We start this step by executing:
