@@ -888,6 +888,9 @@ Now, we are ready for the next step.
 
 Resynthesizes the audio phrases from .raw files processing it using .lf0 and .mgc files generated before.
 
+Note: during this process, usually there will be many messages saying: x2x : warning: input data is over the range of type 'short'!
+These warnings are not errors, and can be ignored.
+ 
 Result is placed in data/synth/*.wav.
 
 It sounds similar to the resulting voice synthesizer which will be created.
