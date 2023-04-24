@@ -971,9 +971,12 @@ Creates files in `voices/qst001/ver1`:
 - lpf.win1: constant numerical values.
 
 ### Training
-Tip: before running training, we can edit the config.pm file in the scripts directory to use more processor cores to slightly improve training speed:
+Tip: before running training, we can edit the Config.pm file in the scripts directory to use more processor cores to slightly improve training speed:
 For example:
+
+```
 $NUMPROC = 4;
+```
 
 We run training process by executing:
 
