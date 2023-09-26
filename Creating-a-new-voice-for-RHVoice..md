@@ -62,8 +62,8 @@ From now on, we have two options to optain praat:
 * b) we can use the portable version of praat, and place it somewhere. The newer the praat, the faster the processing, and there is a possibility to have better results, plus latest praat includes the latest bugfixes.
 To download the latest portable version of praat, you can issue the following command
 ```
-wget https://github.com/praat/praat/releases/download/v6.3.02/praat6302_linux64barren.tar.gz
-tar -xvf praat6302_linux64barren.tar.gz
+wget https://github.com/praat/praat/releases/download/v6.3.17/praat6317_linux64barren.tar.gz
+tar -xvf praat6317_linux64barren.tar.gz
 ```
 When you have downloaded and installed praat, you will just need to write it's path to the config file.
 If you want to install praat from your package repos, please issue your respective commands, for example:
