@@ -74,12 +74,7 @@ Praat in debian or ubuntu is older than it is in the wild. Newest portable versi
 
 ### Problematic 2.4 version.
 Official packages in 2.4 caused after compilation on newer compilers: siod error variable EOF Unbounded.
-Instead of 2.4 from below archives, version 2.5.1 must be downloaded from github.
-
-<!--
-do not download http://festvox.org/packed/festival/2.4/festival-2.4-release.tar.gz
-donot download http://festvox.org/packed/festival/2.4/speech_tools-2.4-release.tar.gz
--->
+Instead of version 2.4 available on festvox.org, version 2.5.1 must be downloaded from github.
 
 ### Festival 2.5.1
 ```
@@ -100,13 +95,13 @@ cd ..
 ```
 
 ## Speech Signal Processing Toolkit (SPTK)
-> [Speech Signal Processing Toolkit (SPTK)](http://sp-tk.sourceforge.net/) is a suite of speech signal processing tools for UNIX environments, e.g., LPC analysis, PARCOR analysis, LSP analysis, PARCOR synthesis filter, LSP synthesis filter, vector quantization techniques, and other extended versions of them.
+> [Speech Signal Processing Toolkit (SPTK)](https://sp-tk.sourceforge.net/) is a suite of speech signal processing tools for UNIX environments, e.g., LPC analysis, PARCOR analysis, LSP analysis, PARCOR synthesis filter, LSP synthesis filter, vector quantization techniques, and other extended versions of them.
 
 We have installed all needed dependencies so, we are ready to prepare the SPTK
 Now, we'll download and uncompress the SPTK source files.
 
 ```
-curl -O http://kumisystems.dl.sourceforge.net/project/sp-tk/SPTK/SPTK-3.11/SPTK-3.11.tar.gz
+curl -O https://kumisystems.dl.sourceforge.net/project/sp-tk/SPTK/SPTK-3.11/SPTK-3.11.tar.gz
 tar -xvf SPTK-3.11.tar.gz
 cd SPTK-3.11
 ```
@@ -240,7 +235,7 @@ We can check, that HTK 3.4.1 binaries are placed in `~/tts/htk341/bin` folder.
 For RHVoice-related tasks we'll need HTS 2.3 and older 2.2.
 
 ```
-curl -O http://hts.sp.nitech.ac.jp/archives/2.3/HTS-2.3_for_HTK-3.4.1.tar.bz2
+curl -O https://hts.sp.nitech.ac.jp/archives/2.3/HTS-2.3_for_HTK-3.4.1.tar.bz2
 tar -xvf HTS-2.3_for_HTK-3.4.1.tar.bz2
 ```
 
@@ -249,7 +244,7 @@ All files were uncompressed to current folder, not to separate one, as previousl
 We'll repeat the steps for HTS 2.2:
 
 ```
-curl -O http://hts.sp.nitech.ac.jp/archives/2.2/HTS-2.2_for_HTK-3.4.1.tar.bz2
+curl -O https://hts.sp.nitech.ac.jp/archives/2.2/HTS-2.2_for_HTK-3.4.1.tar.bz2
 tar -xvf HTS-2.2_for_HTK-3.4.1.tar.bz2
 ```
 
@@ -289,7 +284,7 @@ rm -r htk
 ```
 
 ## Downloading and compiling HTS engine
-> [The HTS engine](http://hts-engine.sourceforge.net) is software to synthesize speech waveform from HMMs trained by the HMM-based speech synthesis system (HTS).
+> [The HTS engine](https://hts-engine.sourceforge.net) is software to synthesize speech waveform from HMMs trained by the HMM-based speech synthesis system (HTS).
 
 ```
 curl -O https://kumisystems.dl.sourceforge.net/project/hts-engine/hts_engine%20API/hts_engine_API-1.10/hts_engine_API-1.10.tar.gz
@@ -325,7 +320,7 @@ Ensure that we're still in our base working directory (/home/user/tts), download
 
 ```
 cd ~/tts
-curl -O http://hts.sp.nitech.ac.jp/archives/2.3/HTS-demo_CMU-ARCTIC-SLT.tar.bz2
+curl -O https://hts.sp.nitech.ac.jp/archives/2.3/HTS-demo_CMU-ARCTIC-SLT.tar.bz2
 tar -xvf HTS-demo_CMU-ARCTIC-SLT.tar.bz2
 cd HTS-demo_CMU-ARCTIC-SLT
 ```
@@ -385,7 +380,7 @@ The configure script is also generated from configure.ac template, by other tool
 
 ### Data types
 
-The [Preparing data to train an HTS voice](http://www.cs.columbia.edu/~ecooper/tts/data.html) excellent document, contains short explanation of the process and used file formats.
+The [Preparing data to train an HTS voice](https://www.cs.columbia.edu/~ecooper/tts/data.html) excellent document, contains short explanation of the process and used file formats.
 
 To summarize used data types:
 
@@ -398,7 +393,7 @@ To summarize used data types:
 - mgc: Mel-Generalised Cepstrum. Derived from raw audio analysis.
 - questions: language-specific files used in decision trees of training.
 
-Some more thorough explanations of some specific file formats can be found in [Getting started with the Merlin Speech Synthesis Toolkit](http://jrmeyer.github.io/tts/2017/02/14/Installing-Merlin.html)
+Some more thorough explanations of some specific file formats can be found in [Getting started with the Merlin Speech Synthesis Toolkit](https://jrmeyer.github.io/tts/2017/02/14/Installing-Merlin.html)
 
 ### Folder structure
 In original HTS-demo_CMU-ARCTIC-SLT we have two folders: data and scripts.
@@ -536,7 +531,7 @@ To make results easier to compare, we'll use the English CMU SLT dataset, in ori
 
 ```
 cd ~/tts
-curl -O http://festvox.org/cmu_arctic/cmu_arctic/packed/cmu_us_slt_arctic-0.95-release.tar.bz2
+curl -O https://festvox.org/cmu_arctic/cmu_arctic/packed/cmu_us_slt_arctic-0.95-release.tar.bz2
 tar -xvf cmu_us_slt_arctic-0.95-release.tar.bz2
 ```
 
