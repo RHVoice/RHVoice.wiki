@@ -4,6 +4,10 @@ It assumes that user has some practical skills regarding command-line environmen
 Also the access to some Linux system is needed, with sudo privileges for installing packages.
 Windows WSL2 is enough.
 
+The commands are written for Debian and Ubuntu.
+Fedora uses other package names and needs a few extra steps; these are described in "On Fedora" parts next to the Debian commands.
+All other commands are the same on both.
+
 The knowledge of digital audio processing, recording, mastering, cutting is obvious as needed for preparing new voice audio files, but in this tutorial we'll work with ready to use datasets.
 
 This tutorial  is divided into 3 parts:
@@ -37,7 +41,16 @@ mkdir ~/tts
 cd ~/tts
 ```
 
-## Speech dispatcher dev headers
+## System packages
+
+### On Debian and Ubuntu
+First, we'll install the compilers and the tools for downloading the sources.
+`gfortran` is needed for building HTS 2.3 (see [Compiling HTS 2.3](#compiling-hts-23)).
+
+```
+sudo apt install build-essential gfortran git curl
+```
+
 Now it's time to install speech dispatcher development header libraries.
 
 ```
@@ -54,7 +67,70 @@ sudo apt install python-is-python3 python3-pip sox scons
 sudo apt install libasound2-dev wget
 ```
 The wget is needed when downloading praat.
-The packages above are needed to build all tools properly
+The packages above are needed to build all tools properly.
+The 32-bit libraries for HTK are installed later, in the [Compiling HTK](#compiling-htk) section.
+
+### On Fedora
+Fedora uses `dnf` and other package names.
+One command installs everything from this section, and also the 32-bit libraries for HTK:
+
+```
+sudo dnf install \
+  gcc gcc-c++ gcc-gfortran make git patch wget curl tar gzip bzip2 \
+  speech-dispatcher-devel gnulib-devel ncurses-devel alsa-lib-devel \
+  gawk tcsh python-unversioned-command python3-pip sox python3-scons \
+  glibc-devel.i686 libX11-devel.x86_64 libX11-devel.i686 libatomic.x86_64 libatomic.i686
+```
+
+Fedora doesn't need `dpkg --add-architecture i386` and `apt update`: the 32-bit packages are in the normal x86_64 repository, and you install them by adding `.i686` to the package name.
+
+**Write the `.x86_64` suffix for every package that you also install as `.i686`.**
+Here that's `libX11-devel` and `libatomic`.
+Without the suffix, dnf may install only the 32-bit version, and it doesn't warn about it:
+
+- `gcc` requires `libatomic` without naming an architecture. When `libatomic.i686` is in the same transaction, dnf treats the requirement as met and doesn't install the 64-bit version.
+- On Fedora 45, dnf treats the package names on the command line in the same way: `libX11-devel libX11-devel.i686` installs only `libX11-devel.i686`.
+
+Without the 64-bit packages, the build fails later:
+
+- without `libatomic.x86_64`, nothing links, and the first `./configure` (speech tools) stops with `C++ compiler cannot create executables`. The real cause is in `config.log`: `cannot find /usr/lib64/libatomic.so.1.2.0`.
+- without `libX11-devel.x86_64`, SPTK configures without errors, but linking `xgr` fails with `skipping incompatible /usr/lib/libX11.so` and `cannot find -lX11`.
+
+To check that both versions are installed, run:
+
+```
+rpm -q libatomic.x86_64 libatomic.i686 libX11-devel.x86_64 libX11-devel.i686
+```
+
+You should get four lines with versions, and none saying `is not installed`.
+If something is missing, install exactly that package, for example `sudo dnf install libX11-devel.x86_64`.
+If you have already configured SPTK without it, run its `./configure` again with the same options, and then `make`.
+
+Package names on Debian and on Fedora:
+
+| Debian / Ubuntu | Fedora | Notes |
+| --- | --- | --- |
+| `build-essential` | `gcc gcc-c++ make patch` | without `gcc-c++`, SPTK `make` stops in `bin/pitch` with `g++: not found` |
+| `gfortran` | `gcc-gfortran` | HTS 2.3 |
+| `git curl wget` | `git curl wget` | |
+| `libspeechd-dev` | `speech-dispatcher-devel` | building RHVoice in part 3 |
+| `gnulib` | `gnulib-devel` | |
+| `libx11-dev` | `libX11-devel.x86_64` | with the suffix, see above |
+| `libncurses-dev` | `ncurses-devel` | speech tools |
+| `gawk` | `gawk` | |
+| `csh` | `tcsh` | Fedora has no `csh` package, `tcsh` provides `/usr/bin/csh`. Without it, SPTK `configure` stops with `Cannot find csh` |
+| `python-is-python3` | `python-unversioned-command` | provides the `python` command |
+| `python3-pip` | `python3-pip` | |
+| `sox` | `sox` | |
+| `scons` | `python3-scons` | provides the `scons` command |
+| `libasound2-dev` | `alsa-lib-devel` | |
+| `gcc-multilib` | `glibc-devel.i686` | 32-bit HTK |
+| `libx11-dev:i386` | `libX11-devel.i686` | 32-bit HTK |
+| — | `libatomic.i686 libatomic.x86_64` | see [Compiling HTK](#compiling-htk) |
+| `praat` | — | Fedora has no praat package, use the portable version |
+| `libparallel-forkmanager-perl` | `perl-Parallel-ForkManager` | part 3 |
+| `jq` | `jq` | part 3 |
+| `screen` | `screen` | |
 
 ## praat binary
 From now on, we have two options to optain praat:
@@ -64,11 +140,25 @@ To download the latest portable version of praat, you can issue the following co
 ```
 wget https://github.com/praat/praat/releases/download/v6.3.17/praat6317_linux64barren.tar.gz
 tar -xvf praat6317_linux64barren.tar.gz
+mv praat_barren praat
 ```
+The archive contains a program called `praat_barren`. The `mv` command renames it to `praat`, because this name is used in the rest of this tutorial (in training.cfg in part 3).
+
 When you have downloaded and installed praat, you will just need to write it's path to the config file.
 If you want to install praat from your package repos, please issue your respective commands, for example:
 sudo apt install praat
 Praat in debian or ubuntu is older than it is in the wild. Newest portable version is recommended, because it's stable and more bug-free.
+
+On Fedora there is no praat package, so use the portable version (option b).
+
+To check that the portable version works, run:
+
+```
+./praat --version
+```
+
+It should print `Praat 6.3.17 (September 10 2023)`.
+This program is statically linked, so it doesn't need any libraries from the system.
 
 ## Festival and Speech tools
 
@@ -83,16 +173,40 @@ git clone --recurse https://github.com/festvox/festival.git
 ```
 
 Having downloaded newer Speech tools and Festival repos, we'll configure and compile each of them.
+Speech tools must be configured with the flags shown below.
+They are needed with GCC 15 and newer, and do no harm with older versions.
 
 ```
 cd speech_tools
-./configure
+./configure CFLAGS="-g -O2 -std=gnu17" CXXFLAGS="-g -O2 -std=gnu++17"
 make
 cd ../festival
 ./configure
 make
 cd ..
 ```
+
+To check, run `festival/bin/festival --version`. It should print `Festival Speech Synthesis System: 2.5.1:current July 2020`.
+
+### Why the extra flags
+Without them, `make` in speech_tools fails on newer systems with errors like these:
+
+```
+editline.c:227:18: error: conflicting types for ‘getenv’; have ‘char *(void)’
+editline.c:383:17: error: too many arguments to function ‘getenv’; expected 0, have 1
+editline.c:385:9: error: too many arguments to function ‘tgetent’; expected 0, have 2
+```
+
+- GCC 15 and newer compile C as C23 by default. In C23, an empty parameter list `()` means "no arguments", but `siod/editline.c` declares functions in the old style (`extern char *getenv();`). `-std=gnu17` fixes this.
+- GCC 16 compiles C++ as C++20 by default, which has `std::relation`. Speech tools has its own `relation()` function and uses `using namespace std`, so the name becomes ambiguous (`reference to ‘relation’ is ambiguous`). `-std=gnu++17` fixes this.
+- `-g -O2` is there, because giving `CFLAGS` replaces the default `-g -O2` from configure.
+- Festival doesn't need its own flags: its configure reads `speech_tools/config/user_flags.mak`, so it uses the same flags as speech tools. That's why both folders must be next to each other, and named exactly `speech_tools` and `festival`.
+
+Some more things to know:
+
+- Don't use `make -j`. The subfolders add objects to the same `lib/*.a` archives, and a parallel build corrupts them.
+- If the first `make` already failed, clean the tree before running `./configure` again with the flags: run `git clean -xfd` inside `speech_tools`.
+- The built tree can't be moved to another folder later: `bin/` contains links with full paths, and the path to `festival/lib` is compiled into the program.
 
 ## Speech Signal Processing Toolkit (SPTK)
 > [Speech Signal Processing Toolkit (SPTK)](https://sp-tk.sourceforge.net/) is a suite of speech signal processing tools for UNIX environments, e.g., LPC analysis, PARCOR analysis, LSP analysis, PARCOR synthesis filter, LSP synthesis filter, vector quantization techniques, and other extended versions of them.
@@ -101,18 +215,24 @@ We have installed all needed dependencies so, we are ready to prepare the SPTK
 Now, we'll download and uncompress the SPTK source files.
 
 ```
-curl -O https://kumisystems.dl.sourceforge.net/project/sp-tk/SPTK/SPTK-3.11/SPTK-3.11.tar.gz
+curl -LO https://downloads.sourceforge.net/project/sp-tk/SPTK/SPTK-3.11/SPTK-3.11.tar.gz
 tar -xvf SPTK-3.11.tar.gz
 cd SPTK-3.11
 ```
 
+The SourceForge mirror `kumisystems.dl.sourceforge.net`, which older versions of this page used, no longer exists.
+`downloads.sourceforge.net` redirects to a working mirror, that's why `curl` needs the `-L` option.
+
 As earlier, we'll configure the package building:
 
 ```
-./configure --prefix=$(pwd)/build
+./configure --prefix=$(pwd)/build CFLAGS="-g -O2 -std=gnu17"
 ```
 
 The prefix parameter causes preparation of installing procedure (which we'll call later) to place final files in given directory: `$(pwd)` means present working directory, so install location will be in subfolder `build` of current directory.
+
+The `CFLAGS` are needed for the same reason as in speech tools.
+Without them, GCC 15 and newer stop in `bin/dct/dct.c` with `conflicting types for ‘getfp’; have ‘FILE *(void)’`.
 
 ### Patching the SPTK
 Next step would be to call make.
@@ -151,6 +271,26 @@ struct bbmargin bbm;
 
 Save and exit nano.
 
+#### Patching with sed
+Instead of using nano, you can make both changes with the commands below.
+They do exactly the same: add `extern` in line 46 of psgr.h, and write the declaration into the empty line 80 of psgr.c.
+
+```
+sed -i '46s/^struct bbmargin {/extern struct bbmargin {/' bin/psgr/psgr.h
+sed -i '80s/^$/struct bbmargin bbm;/' bin/psgr/psgr.c
+```
+
+To check the result, run:
+
+```
+sed -n 46p bin/psgr/psgr.h
+sed -n 80p bin/psgr/psgr.c
+```
+
+It should print the two lines shown above.
+
+Without these patches, linking `psgr` fails with `multiple definition of 'bbm'`, because GCC 10 and newer use `-fno-common` by default.
+
 ### Compiling SPTK.
 Now we're ready to compile SPTK:
 
@@ -162,6 +302,10 @@ cd ..
 
 The step `make install` is needed to have all files in `build` subfolder, instead of each tool in separate folder.
 This step was not needed earlier, when we compiled the Festival.
+
+The `build/bin` subfolder now contains 139 programs.
+One of them is `xgr`, which shows plots in an X11 window.
+The RHVoice training scripts don't use it, so if you don't want X11, you can add `--without-x` to the configure command. `xgr` is then skipped, and you get 138 programs.
 
 Last `cd ..` places us in our base `tts` directory, so we're ready to go further.
 
@@ -196,13 +340,24 @@ tar -xvf HTK-3.4.1.tar.gz
 cd htk
 ```
 
-Before configuring and compiling, we need to install 32-bit tools, so:
+Before configuring and compiling, we need to install 32-bit tools.
+
+On Debian and Ubuntu:
 ```
-apt install gcc-multilib
-dpkg --add-architecture i386
-apt update
-apt install libx11-dev:i386
+sudo apt install gcc-multilib
+sudo dpkg --add-architecture i386
+sudo apt update
+sudo apt install libx11-dev:i386
 ```
+
+On Fedora, you already installed the 32-bit packages `glibc-devel.i686`, `libX11-devel.i686` and `libatomic.i686` in the [System packages](#system-packages) section, so skip this step.
+HTK 3.4.1 is always built with `-m32` on x86_64, and here's what happens without them:
+
+- without `glibc-devel.i686`, the first file doesn't compile: `gnu/stubs.h:7:11: fatal error: gnu/stubs-32.h: No such file or directory`;
+- without `libatomic.i686`, everything compiles, but linking `HSLab` fails with `cannot find /usr/lib/libatomic.so.1.2.0`. GCC 16 on Fedora adds `-latomic_asneeded` to every link, and the 32-bit library is in a separate package;
+- `libX11-devel.i686` is needed for `HSLab`, like `libx11-dev:i386` on Debian.
+
+The HTK programs are 32-bit also when they run, so don't uninstall `glibc.i686` and `libX11.i686` later (they were installed together with the `-devel` packages).
 
 
 ```
@@ -222,6 +377,8 @@ make
 make install
 ```
 
+Without this `sed` fix, `make` stops with `Makefile:77: *** missing separator (did you mean TAB instead of 8 spaces?).  Stop.`
+
 Finally we'll remove the htk sources directory, to generate its' clean copy from archive for applying HTS patch.
 
 ```
@@ -229,7 +386,7 @@ cd ..
 rm -r htk
 ```
 
-We can check, that HTK 3.4.1 binaries are placed in `~/tts/htk341/bin` folder.
+We can check, that HTK 3.4.1 binaries (34 programs) are placed in `~/tts/htk341/bin` folder.
 
 ### Downloading HTS
 For RHVoice-related tasks we'll need HTS 2.3 and older 2.2.
@@ -252,12 +409,15 @@ tar -xvf HTS-2.2_for_HTK-3.4.1.tar.bz2
 We'll uncompress clean copy of htk, apply HTS 2.3 patch on it, then configure, make, and make install.
 Fortunately, no configure or MakeFile corrections will be needed now, but along with htk, we must uncompress HDecode too.
 
+`gfortran` (`gcc-gfortran` on Fedora) must be installed, see [System packages](#system-packages).
+Run configure **without** `CFLAGS`.
+
 ```
 tar -xvf HTK-3.4.1.tar.gz
 tar -xvf HDecode-3.4.1.tar.gz
 cd htk
 patch -p1 -d . < ../HTS-2.3_for_HTK-3.4.1.patch
-./configure --prefix=$(echo ~)/tts/hts23 CFLAGS="-DARCH=linux"
+./configure --prefix=$(echo ~)/tts/hts23
 mkdir $(echo ~)/tts/hts23
 make
 make install
@@ -265,7 +425,37 @@ cd ..
 rm -r htk
 ```
 
-We can check, that `~/tts/hts23/bin` contains newly installed binaries.
+The output of configure must contain these two lines:
+
+```
+checking host system type... x86_64-unknown-linux-gnu
+checking whether to compile in 32-bit or 64-bit mode... 64-bit
+```
+
+If they are missing, configure didn't find gfortran. Install it, remove the htk folder, and start this section again.
+
+We can check, that `~/tts/hts23/bin` contains newly installed binaries (23 programs).
+
+#### Why without CFLAGS
+Older versions of this page used `./configure … CFLAGS="-DARCH=linux"`. With GCC 14 and newer, that doesn't compile.
+
+In the configure script from the HTS 2.3 patch, the detection of the system (`AC_CANONICAL_HOST`) runs only when a Fortran compiler is found (Fortran is used for the L-BFGS method).
+Without Fortran, the `$host` variable is empty, so configure skips all settings for Linux: `-ansi`, `-D_SVID_SOURCE`, `-DOSS_AUDIO`, and the definition of `ARCH`.
+`CFLAGS="-DARCH=linux"` was meant to add the missing `ARCH`, but on newer GCC it fails either way:
+
+- without Fortran, there is no `-ansi`, and in the default GNU mode `linux` is a built-in macro equal to `1`. So `ARCH` becomes a number, but `esignal.c` uses it as a string. Since GCC 14 this is an error: `passing argument 2 of ‘strcmp’ makes pointer from integer without a cast [-Wint-conversion]`;
+- with Fortran, configure adds `-ansi` and `-D'ARCH="x86_64"'`, and `-DARCH=linux` overrides it. In `-ansi` mode there is no `linux` macro, so the error is `‘linux’ undeclared (first use in this function)`.
+
+#### HTS 2.3 without gfortran
+If you can't install gfortran, this configure command works too:
+
+```
+./configure --prefix=$(echo ~)/tts/hts23 CFLAGS='-g -O2 -ansi -D_SVID_SOURCE -DOSS_AUDIO -DARCH=\"x86_64\"'
+```
+
+Copy the quotes and backslashes exactly: writing `-D'ARCH="x86_64"'` inside `CFLAGS` breaks the configure tests (`C compiler cannot create executables`).
+`HMGenS` built this way doesn't have the L-BFGS method.
+The RHVoice HTS scripts use `OPTKIND=NEWTON` by default, so for normal training this doesn't matter.
 
 ### Compiling HTS 2.2
 Basically, we must repeat the same steps for HTK 2.2.
@@ -283,11 +473,14 @@ cd ..
 rm -r htk
 ```
 
+`~/tts/hts22/bin` should now contain 23 programs.
+In the HTS 2.2 patch, the system detection doesn't depend on Fortran, so this version builds correctly also without gfortran (then without the L-BFGS method).
+
 ## Downloading and compiling HTS engine
 > [The HTS engine](https://hts-engine.sourceforge.net) is software to synthesize speech waveform from HMMs trained by the HMM-based speech synthesis system (HTS).
 
 ```
-curl -O https://kumisystems.dl.sourceforge.net/project/hts-engine/hts_engine%20API/hts_engine_API-1.10/hts_engine_API-1.10.tar.gz
+curl -LO "https://downloads.sourceforge.net/project/hts-engine/hts_engine%20API/hts_engine_API-1.10/hts_engine_API-1.10.tar.gz"
 tar -xvf hts_engine_API-1.10.tar.gz
 cd hts_engine_API-1.10
 ./configure --prefix=$(echo ~)/tts/hts_engine_api110
@@ -298,7 +491,50 @@ cd ..
 rm -r hts_engine_API-1.10
 ```
 
-New package is installed in `~/tts/hts_engine_api110` and we're ready to go to part 2 of this tutorial.
+New package is installed in `~/tts/hts_engine_api110`.
+
+## Checking the installation
+To check that all tools were built, run:
+
+```
+cd ~/tts
+./praat --version
+festival/bin/festival --version
+ls SPTK-3.11/build/bin | wc -l
+ls htk341/bin | wc -l
+ls hts23/bin | wc -l
+ls hts22/bin | wc -l
+ls hts_engine_api110/bin
+htk341/bin/HCopy -V | grep -m1 HCopy
+hts23/bin/HERest -V | grep -m1 HERest
+hts22/bin/HERest -V | grep -m1 HERest
+hts_engine_api110/bin/hts_engine 2>&1 | sed -n 2p
+echo 1 2 3 | SPTK-3.11/build/bin/x2x +ad | SPTK-3.11/build/bin/x2x +da | tr '\n' ' '; echo
+```
+
+The output should be:
+
+```
+Praat 6.3.17 (September 10 2023)
+festival/bin/festival: Festival Speech Synthesis System: 2.5.1:current July 2020
+139
+34
+23
+23
+hts_engine
+HCopy      3.4.1      CUED   12/03/09  : $Id: HCopy.c,v 1.1.1.1 2006/10/11 09:54:59 jal58 Exp $
+HERest     3.4.1      CUED   12/03/09  : $Id: HERest.c,v 1.54 2015/12/21 02:02:24 uratec Exp $
+HERest     3.4.1      CUED   12/03/09  : $Id: HERest.c,v 1.49 2011/06/16 04:18:29 uratec Exp $
+Version 1.10 (http://hts-engine.sourceforge.net/)
+1 2 3
+```
+
+The two `HERest` lines differ in the file version: `1.54 … 2015` is HTS 2.3, and `1.49 … 2011` is HTS 2.2.
+If you built SPTK with `--without-x`, the third line is 138 instead of 139.
+
+The steps of part 1 were tested in October 2026 on Debian 13 (GCC 14), Ubuntu 26.04 (GCC 15), Fedora 44 and Fedora 45 (GCC 16).
+
+Now we're ready to go to part 2 of this tutorial.
 
 # Part 2. (optional), can be skipped, Running original HTS demo CMU ARCTIC SLT.
 This part is optional, intended only for advanced users, who wants to better understand the internal of voice creation processes.
@@ -497,14 +733,68 @@ The goal of this part is to create fully qualified voice for RHVoice.
 ## Installation
 We installed all needed dependencies. In the next step, we are going to install python tools which are used by voice building utils.
 
+We'll install them into a Python virtual environment: a separate folder with its own Python packages.
+This is safer than installing them into the system Python, because pip can't break the packages installed by the distribution.
+Newer Debian and Ubuntu even refuse `pip install` outside a virtual environment, with the error `externally-managed-environment`.
+
+### Creating the virtual environment
+First, install the venv support and the Python headers.
+`webrtcvad` and `pyworld` don't have ready-made packages for every Python version, so pip may need to compile them; without the headers this fails with `fatal error: Python.h: No such file or directory`.
+
+On Debian and Ubuntu:
+
 ```
+sudo apt install python3-venv python3-dev
+```
+
+On Fedora (venv support is already part of Python there):
+
+```
+sudo dnf install python3-devel
+```
+
+Now create the virtual environment in `~/tts/venv`, and activate it:
+
+```
+python3 -m venv ~/tts/venv
+source ~/tts/venv/bin/activate
+```
+
+After activating, the command prompt starts with `(venv)`, and the `python`, `python3` and `pip` commands use the virtual environment.
+
+### Installing the Python packages
+With the virtual environment active, install the packages:
+
+```
+pip install "setuptools<82"
 pip install matplotlib argparse cython pysoundfile
-pip install numpy scipy webrtcvad pyworld
+pip install numpy scipy webrtcvad pyworld tqdm
 ```
+
+- `pyworld` and `webrtcvad` need the `pkg_resources` module from setuptools. A new virtual environment has no setuptools, and setuptools 82 and newer don't contain `pkg_resources` any more. Without the first command, voice-building-utils stops with `ModuleNotFoundError: No module named 'pkg_resources'`.
+- Because of this, voice-building-utils prints the warning `UserWarning: pkg_resources is deprecated as an API` every time it starts. It's harmless and can be ignored.
+- `tqdm` shows progress bars in voice-building-utils, and voice-building-utils doesn't start without it.
+
+**Activate the virtual environment every time you open a new terminal** (also in a new screen window, or after restarting WSL), before running any voice-building-utils or make command in this part:
+
+```
+source ~/tts/venv/bin/activate
+```
+
+Otherwise the system Python is used, and voice-building-utils stops with `ModuleNotFoundError: No module named 'scipy'`.
+To leave the virtual environment, type `deactivate`.
+
+### Perl module and jq
 Before going forward, we need to install one more package needed for training the voices, that is parallel perl module, which allows us to specify more processor cores for speeding up training. For now, we can specify up to 4 cores.
 We will also install jq to make our life easier whe editing json syntax structure.
 ```
 sudo apt install libparallel-forkmanager-perl jq
+```
+
+On Fedora, the Parallel::ForkManager module is in the `perl-Parallel-ForkManager` package:
+
+```
+sudo dnf install perl-Parallel-ForkManager jq
 ```
 
 ### Cloning the repo
